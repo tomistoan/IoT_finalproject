@@ -142,7 +142,7 @@ const IMG_TYPES = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png
 const KINDS = {
   cover: { max: 8 * 1024 * 1024, types: IMG_TYPES },
   map:   { max: 8 * 1024 * 1024, types: IMG_TYPES },
-  video: { max: 200 * 1024 * 1024, types: { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" } }
+  video: { max: 200 * 1024 * 1024, types: { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "mp4" }}
 };
 
 app.put("/api/upload/:kind", auth, (req, res) => {
