@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "TOÀN LÊ HỮU",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": 14.44, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -195.2,
+      "left": -205.6,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-led-ring",
+      "id": "ring1",
+      "top": -258.56,
+      "left": 193.19,
+      "attrs": { "pixels": "16" }
+    },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -249.3, "left": 378.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 113.2, "left": 432, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid1", "top": 227.75, "left": 205.04, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -74.4,
+      "left": -478.2,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": 194.7, "left": -348.2, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc1", "top": 388.2, "left": -134.3, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 214.34,
+      "left": -143.77,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5", "ring1:DIN", "green", [ "h0" ] ],
+    [ "esp:21", "rfid1:SDA", "green", [ "h0" ] ],
+    [ "esp:18", "rfid1:SCK", "green", [ "h67.2", "v182.4" ] ],
+    [ "esp:23", "rfid1:MOSI", "green", [ "h57.6", "v268.8" ] ],
+    [ "esp:19", "rfid1:MISO", "green", [ "h48", "v230.4", "h48" ] ],
+    [ "esp:22", "rfid1:RST", "green", [ "h38.4", "v288" ] ],
+    [ "servo1:PWM", "esp:17", "green", [ "h-288", "v-86.2" ] ],
+    [ "esp:25", "lcd1:SDA", "green", [ "h-259.05", "v-221" ] ],
+    [ "lcd1:SCL", "esp:26", "green", [ "h-28.8", "v153.9" ] ],
+    [ "dht1:SDA", "esp:4", "green", [ "v0" ] ],
+    [ "gas1:AOUT", "esp:34", "green", [ "v-172.8", "h230.25" ] ],
+    [ "gas1:DOUT", "esp:35", "green", [ "h19.2", "v18.9" ] ],
+    [ "rtc1:SDA", "esp:32", "green", [ "h-38.4", "v-192.3" ] ],
+    [ "rtc1:SCL", "esp:33", "green", [ "h-28.8", "v-192.2" ] ],
+    [ "esp:27", "bz1:2", "green", [ "h0" ] ],
+    [ "oled1:SDA", "esp:32", "green", [ "v0" ] ],
+    [ "oled1:SCL", "esp:33", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&family=Google+Sans+Code&display=swap" rel="stylesheet">
+<style>
+[v-cloak]{display:none}
+:root{--bg:#eceeea;--lime:#b8f53d;--lime2:#8fe21f;--dk:#1b2314;--ink:#16181a;--mute:#8a8f88;--line:#eceee9;--soft:#f4f6f1;--red:#d33a3a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;padding:12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--dk);outline-offset:2px}
+.app{max-width:1500px;height:calc(100vh - 24px);min-height:640px;margin:0 auto;background:linear-gradient(135deg,#eaf8d2 0,#f7f8f5 28%);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:17px}
+.pills{display:flex;gap:6px;background:#fff;border-radius:99px;padding:4px}
+.pills button{padding:7px 20px;border-radius:99px;font-size:13px;color:#444}
+.pills button.on{background:var(--soft);font-weight:600;color:var(--ink)}
+.pills button.lock{color:#9a9f97}
+.right{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}.dot.on{background:#38c21a;box-shadow:0 0 0 4px rgba(56,194,26,.2)}
+.lang{background:#fff;border-radius:99px;padding:7px 14px;font-weight:600;font-size:12px}
+.auth{display:flex;gap:6px}
+.b1{background:#fff;border-radius:99px;padding:7px 16px;font-weight:600;font-size:12px}
+.b2{background:var(--lime);border-radius:99px;padding:7px 16px;font-weight:600;font-size:12px}
+.who{font-weight:600;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.tab{display:flex;flex-direction:column;flex:1;min-height:0}
+.gh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h2.pg{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.sub{color:var(--mute)}
+.card{background:#fff;border-radius:18px;padding:14px;min-width:0}
+.card h3{font-size:14px;font-weight:600}
+.muted{color:var(--mute);font-size:12px}
+.btn{background:var(--lime);border-radius:99px;padding:9px 18px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 290px;gap:12px}
+.c1,.c2,.c3{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.grow{flex:1;min-height:0;display:flex;flex-direction:column}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat .lb{font-size:12px;color:var(--mute);margin-bottom:6px}
+.stat b{font-size:22px;font-weight:600}
+.alarm b{color:var(--red)}
+.big{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.tile{background:var(--soft);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--mute)}
+.tile b{display:block;color:var(--ink);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.segs{display:flex;gap:10px;flex-wrap:wrap}
+.seg{display:flex;gap:2px}.seg button{padding:5px 11px;border-radius:99px;font-size:12px;color:var(--mute)}.seg button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.chart{flex:1;min-height:120px;display:flex;gap:10px;margin-top:10px}
+.ya{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:var(--mute);text-align:right;min-width:28px;padding-bottom:20px}
+.plot{flex:1;min-width:0;display:flex;flex-direction:column}
+.cols{flex:1;min-height:0;display:flex;align-items:flex-end;gap:8px}
+.cl{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
+.cl i{display:block;width:100%;background:#f1f3ee;border-radius:7px 7px 4px 4px;transition:height .3s}
+.cl.hi i{background:linear-gradient(180deg,var(--lime2),var(--lime))}
+.cl em,.pl em{position:absolute;background:var(--dk);color:#fff;font-style:normal;font-size:12px;font-weight:600;padding:4px 8px;border-radius:8px;white-space:nowrap}
+.cl em{left:50%;transform:translate(-50%,-6px);bottom:var(--h)}
+.pl em{transform:translate(-50%,-8px)}
+.cols.pl{position:relative;display:block}.cols.pl svg{width:100%;height:100%;display:block}
+.xa{display:flex;gap:8px;height:20px;align-items:flex-end}.xa.t{gap:0}
+.xa span{flex:1;text-align:center;font-size:10px;color:var(--mute);white-space:nowrap}
+.gws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;align-content:center}
+.gg{display:grid;gap:3px;justify-items:center;text-align:center}.gg svg{width:100%;max-width:130px}
+.gg path{fill:none;stroke-width:12;stroke-linecap:round}.gg circle{fill:none;stroke-width:6}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:190px}
+.donuts{grid-template-columns:1fr 1fr}.donuts .gg svg{max-width:80px}
+.log{list-style:none;overflow:auto;flex:1;min-height:0;margin-top:6px}
+.log li{padding:5px 0;border-top:1px solid var(--line);font-size:12px}.log li:first-child{border:0}
+.lab{font-size:13px;font-weight:600;margin:14px 0 6px}
+.g3,.g4{display:grid;gap:6px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cb{background:var(--soft);border-radius:99px;padding:10px 2px;font-size:13px;font-weight:500;transition:background .15s}
+.cb:hover{filter:brightness(.96)}.cb:active{transform:scale(.96)}
+.cb.act{background:var(--lime)!important;font-weight:700}
+.offline .cb{opacity:.45}
+.banner{background:#fff3cd;color:#6b4e00;border-radius:14px;padding:9px 14px;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--dk);color:#fff;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.2s;z-index:30}.toast.show{opacity:1;transform:translate(-50%,0)}
+[contenteditable]{outline:0;border-radius:8px;padding:2px 6px;margin:-2px -6px}[contenteditable]:focus{background:#f1f6e6}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:500;border:0}
+code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px;border-radius:6px;font-size:12px}
+.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.flow span{background:var(--soft);padding:9px 14px;border-radius:12px;font-weight:500}
+.field{display:grid;gap:6px;margin-bottom:12px}.field input{border:1px solid #d9dcd5;border-radius:12px;padding:10px 12px;background:#fff}
+@media(max-width:1000px){.app{height:auto}.dash{grid-template-columns:1fr}.c1,.c2,.c3{min-height:auto}.chart{min-height:220px}.pair,.grid2{grid-template-columns:1fr;height:auto}.grow{flex:none}}
+
+/* ===== TRANG CHỦ (VƯỜN THÔNG MINH) ===== */
+:root{--or:#e8501a;--or2:#ff7a3c}
+.tab.hm{flex:none;min-height:auto;gap:12px}
+.hm-glass{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:20px}
+.hm-hero{position:relative;border-radius:22px;overflow:hidden;min-height:300px;padding:20px 24px;color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) minmax(0,1fr);gap:18px;
+ background:linear-gradient(180deg,#d4f0ee 0,#b5d6c0 38%,#5e9a34 62%,#3f7a22 100%) center/cover no-repeat}
+.hm-l{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-width:0}
+.hm-title{font-size:clamp(34px,7vh,74px);line-height:.95;font-weight:600;letter-spacing:-.03em;width:min-content;text-shadow:0 2px 18px rgba(0,0,0,.22)}
+.hm-title[contenteditable]:focus{background:rgba(255,255,255,.15)}
+.hm-st{display:flex;gap:16px;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.35);flex-wrap:wrap}
+.hm-mid{position:relative;min-height:120px}
+.hm-adv{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.72);color:var(--ink);backdrop-filter:blur(6px);padding:8px 16px;border-radius:99px;font-weight:600;white-space:nowrap}
+.hm-pt{--bh:clamp(48px,9vh,112px);padding:14px 18px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.hm-pth{display:flex;justify-content:space-between;align-items:center;gap:8px}.hm-pth b{font-size:18px;font-weight:600}.hm-pth span{font-size:13px;opacity:.9;white-space:nowrap}
+.hm-ptb{display:flex;gap:6px;align-items:flex-start}
+.hm-y{display:flex;flex-direction:column;justify-content:space-between;height:var(--bh);font-size:11px;opacity:.85;width:14px}
+.hm-ptc{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0}
+.hm-bw{height:var(--bh);width:34px;display:flex;align-items:flex-end}
+.hm-bw i{display:block;width:100%;border-radius:99px;background:rgba(255,255,255,.82);transition:.25s}
+.hm-ptc.on .hm-bw i{background:linear-gradient(180deg,var(--or2),var(--or))}
+.hm-hp{background:rgba(255,255,255,.8);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:12px;min-width:34px;text-align:center}
+.hm-ptc.on .hm-hp{background:var(--or);color:#fff;font-weight:600}
+.hm-ptc small{font-size:12px;opacity:.9}.hm-ptc.on small{font-weight:700;opacity:1}
+.hm-bot{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:12px;align-items:stretch}
+.hm-bk{padding:2px 4px;min-width:0;display:flex;flex-direction:column;min-height:0}
+.hm-bkh{display:flex;align-items:center;gap:14px;margin-bottom:2px;flex-wrap:wrap}
+.hm-bkh h3{font-size:19px;font-weight:500}
+.hm-plus{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:#666}
+.hm-bkh input{flex:1;min-width:140px;border:0;border-left:1px solid #d5d9d0;background:transparent;padding:6px 12px;outline:0}
+.hm-mo{font-size:11px;color:var(--mute);margin:8px 0 5px;letter-spacing:.04em}
+.hm-row{display:grid;grid-template-columns:84px 190px minmax(0,1fr) auto;align-items:center;background:rgba(255,255,255,.55);border-radius:16px;padding:7px 14px;margin-bottom:6px;gap:0}
+.hm-row.inv{background:#fff}
+.hm-d{text-align:center;display:grid;gap:0;padding-right:12px;border-right:1px solid #dde0d9}.hm-d small{color:var(--mute);font-size:12px}.hm-d b{font-size:19px;font-weight:500}.hm-d.hot small,.hm-d.hot b{color:var(--or)}
+.hm-tl{padding:0 14px;display:grid;gap:4px;font-size:12px;border-right:1px solid #dde0d9}
+.hm-tm{display:flex;align-items:center;gap:10px;padding-left:14px;min-width:0}
+.hm-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;font-size:16px}
+.hm-av.n{background:#e1e5dc;color:#333;margin-left:-18px;font-weight:500;font-size:12px}
+.hm-tm b{font-weight:600;font-size:14px}
+.hm-tag{font-style:normal;font-size:10px;font-weight:600;background:#1b2314;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}.hm-tag.u{background:#c9cdc5;color:#fff}
+.hm-ac{display:flex;gap:18px;padding:0 8px}.hm-ac button{font-size:17px}
+.hm-acc{background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-weight:600;border-radius:99px;padding:11px 30px;font-size:14px;box-shadow:0 6px 16px rgba(232,80,26,.3)}
+.hm-co{background:rgba(255,255,255,.7);border-radius:24px;padding:14px;display:flex;flex-direction:column;min-height:0}
+.hm-coh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.hm-coh h3{font-size:18px;font-weight:500}
+.hm-ex{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.hm-cob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;flex:1;min-height:0}
+.hm-map{height:100%;min-height:120px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8cbf5a 0,#4e8a2a 55%,#2f5f1a 100%);display:grid;place-items:center;text-align:center;color:#fff;font-size:12px;padding:12px}
+.hm-map img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-ss{display:grid;align-content:space-around;gap:6px}
+.hm-ss div{border-bottom:1px solid #e3e6df;padding-bottom:6px;font-size:12px;color:var(--mute)}.hm-ss div:last-child{border:0}
+.hm-ss b{display:block;font-size:20px;font-weight:600;color:var(--ink);margin-top:2px}.hm-ss b small{font-size:12px;font-weight:500}
+.hm-pl{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;margin-top:10px}
+.hm-pl .hm-av{background:#e9f4d8}.hm-pl>div:nth-child(2){flex:1;min-width:0}.hm-pl b{display:block}
+.hm-pl .k{text-align:center;padding-left:10px;border-left:1px solid #e3e6df;font-size:11px;color:var(--mute)}.hm-pl .k b{font-size:14px;color:var(--ink)}
+
+@media(min-width:1001px){
+  .tab.hm{flex:1;min-height:0}
+  .hm-hero{flex:0 0 37%;min-height:0}
+  .hm-bot{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+}
+
+/* cài đặt ảnh */
+.up-prev{aspect-ratio:16/6;border-radius:14px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;color:var(--mute);margin:10px 0;overflow:hidden}
+.up-prev.m{aspect-ratio:4/3;background-size:contain}
+.up-act{display:flex;gap:8px;flex-wrap:wrap}.up-act input{display:none}
+.btn.ghost{background:var(--soft)}
+
+/* NEW: tab Cài đặt ảnh vừa khít màn hình, không cần cuộn */
+.tab.imgtab{flex:1;min-height:0}
+.imgtab .grid2{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.imgtab .card{display:flex;flex-direction:column;min-height:0}
+.imgtab .up-prev{flex:1;min-height:0;aspect-ratio:auto;margin:10px 0}
+.imgtab .up-prev.m{aspect-ratio:auto;background-size:contain;background-repeat:no-repeat;background-position:center}
+.imgtab .up-act{flex:none}
+@media(max-width:1000px){
+  .tab.imgtab{flex:none}
+  .imgtab .grid2{grid-template-rows:none}
+  .imgtab .up-prev{flex:none;aspect-ratio:16/9}
+  .imgtab .up-prev.m{aspect-ratio:4/3}
+}
+
+/* ===== ĐĂNG NHẬP / ĐĂNG KÝ ===== */
+.modal{position:fixed;inset:0;background:rgba(20,26,15,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;z-index:20;padding:16px}
+.mbox{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:390px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.mbox h3{font-size:20px;font-weight:600;margin-bottom:4px}
+.mtabs{display:flex;gap:4px;background:var(--soft);border-radius:99px;padding:4px;margin:12px 0 14px}
+.mtabs button{flex:1;padding:8px;border-radius:99px;font-weight:500;color:#555}
+.mtabs button.on{background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.mbox .field{margin-bottom:10px}
+.mbox .field label{font-size:12px;font-weight:600}
+.mbox .field small{color:var(--mute);font-size:11px}
+.note{background:#eef8d8;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:12px}
+.err{color:var(--red);font-size:12px;min-height:18px;margin-bottom:6px}
+.mbox .btn{width:100%;padding:12px;font-size:14px}
+.mbox .btn[disabled]{opacity:.6;cursor:wait}
+.mfoot{text-align:center;margin-top:12px;color:var(--mute)}
+.mfoot button{color:var(--ink);font-weight:600;text-decoration:underline}
+
+@media(max-width:1000px){.hm-hero,.hm-bot{grid-template-columns:1fr}.hm-mid{min-height:120px}.hm-row{grid-template-columns:70px 1fr;row-gap:10px}.hm-tl{border:0}.hm-tm,.hm-ac,.hm-acc{grid-column:1/-1;padding-left:0}}
+</style>
+</head>
+<body>
+<div id="app" v-cloak :class="{offline: !online}">
+ <div class="app">
+  <header class="top">
+    <div class="logo">ESP32 Hub</div>
+    <div class="pills">
+      <button :class="{on:tab==='home'}" @click="go('home')">{{T('tHome')}}</button>
+      <button :class="{on:tab==='dash',lock:!user}" @click="go('dash')">{{T('tDash')}}<span v-if="!user"> 🔒</span></button>
+      <button :class="{on:tab==='project',lock:!user}" @click="go('project')">{{T('tProj')}}<span v-if="!user"> 🔒</span></button>
+      <button :class="{on:tab==='img',lock:!user}" @click="go('img')">{{T('tImg')}}<span v-if="!user"> 🔒</span></button>
+    </div>
+    <div class="right">
+      <button class="lang" @click="toggleLang">{{lang==='vi'?'VI · EN':'EN · VI'}}</button>
+      <template v-if="user">
+        <span class="who">👤 {{user.name}}</span>
+        <button class="b1" @click="logout">{{T('logout')}}</button>
+      </template>
+      <div class="auth" v-else>
+        <button class="b1" @click="openAuth('login')">{{T('tLogin')}}</button>
+        <button class="b2" @click="openAuth('register')">{{T('tReg')}}</button>
+      </div>
+      <span class="dot" :class="{on:online}"></span><span>{{T(connKey)}}</span>
+    </div>
+  </header>
+
+  <main>
+   <div class="banner" v-if="banner && tab!=='home'">{{banner}}</div>
+
+   <!-- ===== TAB: TỔNG QUAN + ĐIỀU KHIỂN + BIỂU ĐỒ ===== -->
+   <section class="tab" v-if="tab==='dash' && user">
+    <div class="gh"><h2 class="pg">{{greet}}</h2><span class="sub">{{T('sub')}}</span></div>
+    <div class="dash">
+
+     <div class="c1">
+      <div class="card">
+        <h3>{{T('pump')}}</h3><span class="muted">{{T('mode')}}: {{tv(s.mode)}}</span>
+        <div class="big" style="margin-top:6px">{{tv(s.pump)}}</div>
+        <div class="tiles">
+          <div class="tile">{{T('servo')}}<b>{{tv(s.servo)}}</b></div>
+          <div class="tile">LED<b>{{tv(s.led)}}</b></div>
+          <div class="tile">{{T('card')}}<b>{{s.card||T('none')}}</b></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="card stat"><div class="lb">{{T('temp')}}</div><b>{{fmt(s.temp,'°C',1)}}</b></div>
+        <div class="card stat"><div class="lb">{{T('humi')}}</div><b>{{fmt(s.humi,'%',0)}}</b></div>
+        <div class="card stat" :class="{alarm:isAlarm}"><div class="lb">{{T('gas')}}</div><b>{{s.gas===null?'--':s.gas}}</b></div>
+        <div class="card stat" :class="{alarm:isAlarm}"><div class="lb">{{T('alarm')}}</div><b>{{tv(s.alarm)}}</b></div>
+      </div>
+      <div class="card grow"><h3>{{T('gauges')}}</h3>
+        <div class="gws">
+          <div class="gg" v-for="g in gauges" :key="g.label">
+            <svg viewBox="0 0 120 70">
+              <path d="M12 60A48 48 0 0 1 108 60" stroke="#eef0ea"/>
+              <path d="M12 60A48 48 0 0 1 108 60" :stroke="g.warn?'#d33a3a':'#8fe21f'" :stroke-dasharray="g.f*150.8+' 200'"/>
+              <text x="60" y="56" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">{{g.text}}</text>
+            </svg>
+            <span class="muted">{{g.label}}</span>
+          </div>
+        </div>
+      </div>
+     </div>
+
+     <div class="c2">
+      <div class="card grow">
+        <div class="ch">
+          <div><h3>{{T('chart')}}</h3><div class="big">{{last?last.v+m.unit:'--'}}</div></div>
+          <div class="segs">
+            <div class="seg"><button v-for="ty in ['bar','line','area']" :class="{on:type===ty}" @click="type=ty">{{T('ty_'+ty)}}</button></div>
+            <div class="seg"><button v-for="k in Object.keys(METRICS)" :class="{on:metric===k}" @click="metric=k">{{T(k)}}</button></div>
+          </div>
+        </div>
+        <div class="chart">
+          <div class="ya"><span v-for="i in [4,3,2,1,0]">{{Math.round(m.min+(m.max-m.min)*i/4)}}</span></div>
+          <div class="plot">
+            <div class="cols" v-if="type==='bar'">
+              <div class="cl" v-for="(d,i) in series" :class="{hi:i===series.length-1&&d.v!==undefined}" :style="{'--h':d.p+'%'}">
+                <i :style="{height:d.p+'%'}"></i><em v-if="i===series.length-1&&d.v!==undefined">{{d.v}}{{m.unit}}</em>
+              </div>
+            </div>
+            <div class="cols pl" v-else>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe21f" stop-opacity=".45"/><stop offset="1" stop-color="#b8f53d" stop-opacity="0"/></linearGradient></defs>
+                <line v-for="y in [0,25,50,75,100]" x1="0" x2="100" :y1="y" :y2="y" stroke="#eceee9" vector-effect="non-scaling-stroke"/>
+                <polygon v-if="type==='area'&&pts.length" :points="areaPts" fill="url(#ag)"/>
+                <polyline :points="linePts" fill="none" stroke="#6cc010" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <em v-if="pts.length" :style="{left:pts.at(-1).x+'%',bottom:(100-pts.at(-1).y)+'%'}">{{last.v}}{{m.unit}}</em>
+            </div>
+            <div class="xa" :class="{t:type!=='bar'}"><span v-for="(d,i) in series">{{d.t&&(series.length-1-i)%2===0?d.t:''}}</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="card grow"><h3>{{T('ratio')}}</h3>
+          <div class="gws donuts">
+            <div class="gg" v-for="d in donuts" :key="d.label">
+              <svg viewBox="0 0 42 42">
+                <circle cx="21" cy="21" r="15.9155" :stroke="d.cb"/>
+                <circle cx="21" cy="21" r="15.9155" :stroke="d.ca" :stroke-dasharray="d.pa+' '+(100-d.pa)" transform="rotate(-90 21 21)"/>
+                <text x="21" y="23.5" text-anchor="middle" font-size="7" font-weight="600" fill="currentColor">{{d.a+d.b?Math.round(d.pa)+'%':'--'}}</text>
+              </svg>
+              <span class="muted">{{d.label}}</span>
+              <span class="muted"><b :style="{color:d.ca}">●</b> {{d.la}} {{d.a}} <b :style="{color:d.cb}">●</b> {{d.lb}} {{d.b}}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card grow"><h3>{{T('log')}}</h3><ul class="log"><li v-for="l in logs">{{l}}</li></ul></div>
+      </div>
+     </div>
+
+     <div class="c3">
+      <div class="card">
+        <h3>{{T('ctrl')}}</h3><span class="muted">{{T('ctrlSub')}}</span>
+        <template v-for="c in CONTROLS" :key="c.t">
+          <div class="lab">{{T(c.title)}}</div>
+          <div :class="c.opts.length>3?'g4':'g3'">
+            <button v-for="o in c.opts" class="cb" :class="{act:isOn(c.t,o[0])}" @click="send(c.t,o[0])">{{T(o[1])}}</button>
+          </div>
+        </template>
+        <div class="lab">{{T('th')}}</div>
+        <p class="muted">{{T('thTxt1')}} <b>{{CFG.gasTh}}</b> {{T('thTxt2')}}</p>
+        <p class="muted" style="margin-top:10px">{{CFG.base}}/# · {{brokerShort}}</p>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== TAB: DỰ ÁN ===== -->
+   <section class="tab" v-else-if="tab==='project' && user">
+    <h2 class="pg" contenteditable @blur="saveText('pName',$event)">{{txt('pName')}}</h2>
+    <p class="sub" contenteditable style="margin:4px 0 14px" @blur="saveText('pDesc',$event)">{{txt('pDesc')}}</p>
+    <div class="grid2">
+      <div class="card"><h3>{{T('flow')}}</h3><div class="flow"><span>ESP32</span>→<span>MQTT broker</span>→<span>Dashboard</span></div></div>
+      <div class="card"><h3>{{T('hw')}}</h3><table><tr v-for="r in T('hwList')"><td>{{r[0]}}</td><td>{{r[1]}}</td></tr></table></div>
+      <div class="card" style="grid-column:1/-1"><h3>Topic MQTT</h3>
+        <table>
+          <tr><th v-for="h in T('dir')">{{h}}</th></tr>
+          <tr v-for="r in TOPICS"><td><code>{{CFG.base}}/{{r[0]}}</code></td><td>{{r[1]?'web → ESP32':'ESP32 → web'}}</td><td>{{r[2]}}</td></tr>
+        </table>
+      </div>
+      <div class="card" style="max-width:480px"><h3 style="margin-bottom:12px">{{T('tSet')}}</h3>
+        <div class="field"><label>{{T('sName')}}</label><input v-model="form.name"></div>
+        <div class="field"><label>Broker (WebSocket)</label><input v-model="form.broker"></div>
+        <div class="field"><label>{{T('sBase')}}</label><input v-model="form.base"></div>
+        <div class="field"><label>{{T('sGas')}}</label><input type="number" v-model="form.gasTh"></div>
+        <button class="btn" @click="saveSettings">{{T('save')}}</button>
+      </div>
+    </div>
+   </section>
+
+   <!-- ===== TAB: CÀI ĐẶT ẢNH ===== -->
+   <section class="tab imgtab" v-else-if="tab==='img' && user">
+    <h2 class="pg">{{T('sImgT')}}</h2>
+    <p class="sub" style="margin:4px 0 14px">{{T('sImgD')}}</p>
+    <div class="grid2">
+      <div class="card"><h3>{{T('sCover')}}</h3><p class="muted">{{T('sCoverD')}}</p>
+        <div class="up-prev" :style="imgs.cover?{backgroundImage:'url('+imgs.cover+')'}:{}"><span v-if="!imgs.cover">{{T('noImg')}}</span></div>
+        <div class="up-act">
+          <label class="btn" style="cursor:pointer">{{T('pick')}}<input type="file" accept="image/*" @change="upload('cover',$event)"></label>
+          <button class="btn ghost" v-if="imgs.cover" @click="delImg('cover')">{{T('remove')}}</button>
+        </div>
+      </div>
+      <div class="card"><h3>{{T('sMap')}}</h3><p class="muted">{{T('sMapD')}}</p>
+        <div class="up-prev m" :style="imgs.map?{backgroundImage:'url('+imgs.map+')'}:{}"><span v-if="!imgs.map">{{T('noImg')}}</span></div>
+        <div class="up-act">
+          <label class="btn" style="cursor:pointer">{{T('pick')}}<input type="file" accept="image/*" @change="upload('map',$event)"></label>
+          <button class="btn ghost" v-if="imgs.map" @click="delImg('map')">{{T('remove')}}</button>
+        </div>
+      </div>
+    </div>
+   </section>
+
+   <!-- ===== TAB TRANG CHỦ (ai cũng xem được) ===== -->
+   <section class="tab hm" v-else>
+    <div class="hm-hero" :style="imgs.cover?{backgroundImage:'url('+imgs.cover+')'}:{}">
+      <div class="hm-l">
+        <h1 class="hm-title" :contenteditable="!!user" @blur="saveText('hTitle',$event)">{{txt('hTitle')}}</h1>
+        <div class="hm-st"><span>🌱 24 {{T('hPlants')}}</span><span>💧 1.2k {{T('hLiter')}}</span><span>☀ 8h {{T('hSun')}}</span></div>
+      </div>
+      <div class="hm-glass hm-mid"><span class="hm-adv">🌿 {{T('hLevel')}}</span></div>
+      <div class="hm-glass hm-pt">
+        <div class="hm-pth"><b>{{T('hPract')}}</b><span>{{T('hWk')}} ▾</span></div>
+        <div class="hm-ptb">
+          <div class="hm-y"><span v-for="i in [4,3,2,1]">{{i}}</span></div>
+          <div class="hm-ptc" v-for="(h,i) in PRACT" :key="i" :class="{on:pday===i}" @click="pday=i">
+            <div class="hm-bw"><i v-if="h" :style="{height:(h/4*100)+'%'}"></i></div>
+            <span class="hm-hp">{{h?h+'x':'-'}}</span>
+            <small>{{T('wd5')[i]}}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hm-bot">
+      <div class="hm-bk">
+        <div class="hm-bkh">
+          <span class="hm-plus">+</span><h3>{{T('hBook')}}</h3>
+          <input v-model="bq" :placeholder="T('hSearch')">
+          <span class="muted">{{T('hMore')}} ▸</span>
+        </div>
+        <template v-for="g in bookGroups" :key="g.mo.en">
+          <div class="hm-mo">{{g.mo[lang]}}</div>
+          <div class="hm-row" v-for="b in g.items" :key="b.id" :class="{inv:b.invite}">
+            <div class="hm-d" :class="{hot:b.hot}"><small>{{T('wd7')[b.dw]}}</small><b>{{b.d}}</b></div>
+            <div class="hm-tl"><div>🕒 {{b.time}}</div><div>📍 {{b.loc[lang]}}</div></div>
+            <div class="hm-tm" v-if="!b.invite">
+              <span class="hm-av" :style="{background:b.c}">{{b.ic}}</span><span class="hm-av n">+{{b.n}}</span>
+              <div><b>{{b.name[lang]}}</b><em class="hm-tag" :class="{u:!b.paid}">{{b.paid?T('paid'):T('unpaid')}}</em>
+                <div class="muted">{{b.cf}} {{T('hConf')}}</div></div>
+            </div>
+            <div class="hm-tm" v-else>
+              <span class="hm-av" :style="{background:b.c}">{{b.ic}}</span>
+              <div><b>{{b.from[lang]}}</b> <span class="muted">▸ {{b.name[lang]}}</span><div class="muted">💬 {{T('hInv')}}</div></div>
+            </div>
+            <div class="hm-ac" v-if="!b.invite"><button>+</button><button>✎</button></div>
+            <button v-else class="hm-acc" @click="accepted=!accepted">{{accepted?T('hAccepted'):T('hAccept')}}</button>
+          </div>
+        </template>
+      </div>
+
+      <div class="hm-co">
+        <div class="hm-coh"><h3>{{T('hCourse')}} ▾</h3><span class="hm-ex">⤢</span></div>
+        <div class="hm-cob">
+          <div class="hm-map"><img v-if="imgs.map" :src="imgs.map" alt=""><span v-else>{{T('hNoMap')}}</span></div>
+          <div class="hm-ss">
+            <div>{{T('hDist')}}<b>320 <small>{{T('hYards')}}</small></b></div>
+            <div>{{T('hPutt')}}<b>{{fmt(s.humi,'',0)}} <small>{{T('hPutts')}}</small></b></div>
+            <div>{{T('hFw')}}<b>80%</b></div>
+          </div>
+        </div>
+        <div class="hm-pl">
+          <span class="hm-av">🍅</span>
+          <div><b>{{T('hPlant')}}</b><span class="muted">{{T('hZone')}}</span></div>
+          <div class="k"><b>70%</b>{{T('hSoil')}}</div><div class="k"><b>4</b>{{T('hStrokes')}}</div>
+        </div>
+      </div>
+    </div>
+   </section>
+  </main>
+ </div>
+
+ <!-- ===== HỘP THOẠI ĐĂNG NHẬP / ĐĂNG KÝ ===== -->
+ <div class="modal" v-if="authOpen" @click.self="authOpen=false">
+  <form class="mbox" @submit.prevent="submitAuth">
+    <h3>{{authMode==='login'?T('tLogin'):T('tReg')}}</h3>
+    <div class="mtabs">
+      <button type="button" :class="{on:authMode==='login'}" @click="setMode('login')">{{T('tLogin')}}</button>
+      <button type="button" :class="{on:authMode==='register'}" @click="setMode('register')">{{T('tReg')}}</button>
+    </div>
+    <div class="note" v-if="authNote">{{authNote}}</div>
+    <div class="field" v-if="authMode==='register'"><label>{{T('aName')}}</label><input v-model="af.name" maxlength="40" autocomplete="nickname"></div>
+    <div class="field"><label>{{T('aUser')}}</label><input v-model="af.username" autocomplete="username" autocapitalize="off" required>
+      <small v-if="authMode==='register'">{{T('aHintU')}}</small></div>
+    <div class="field"><label>{{T('aPass')}}</label><input type="password" v-model="af.password" :autocomplete="authMode==='login'?'current-password':'new-password'" required>
+      <small v-if="authMode==='register'">{{T('aHintP')}}</small></div>
+    <div class="field" v-if="authMode==='register'"><label>{{T('aPass2')}}</label><input type="password" v-model="af.confirm" autocomplete="new-password" required></div>
+    <div class="err">{{authErr}}</div>
+    <button class="btn" type="submit" :disabled="authBusy">{{authMode==='login'?T('tLogin'):T('tReg')}}</button>
+    <div class="mfoot">
+      <template v-if="authMode==='login'">{{T('aNoAcc')}} <button type="button" @click="setMode('register')">{{T('tReg')}}</button></template>
+      <template v-else>{{T('aHasAcc')}} <button type="button" @click="setMode('login')">{{T('tLogin')}}</button></template>
+    </div>
+  </form>
+ </div>
+
+ <div class="toast" :class="{show:toastOn}">{{toastMsg}}</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+<script>
+const { createApp, ref, reactive, computed } = Vue;
+
+/* Địa chỉ backend: nếu mở bằng http://localhost:3000 thì để trống; nếu mở file trực tiếp thì gọi localhost:3000 */
+const API = location.protocol.startsWith("http") ? "" : "http://localhost:3000";
+
+/* ============ 1. CẤU HÌNH ============ */
+const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const CFG={
+  name:store.get("name",""),
+  broker:store.get("broker",location.protocol==="https:"?"wss://broker.hivemq.com:8884/mqtt":"wss://broker.hivemq.com:8884/mqtt"),
+  base:store.get("base","lhtoan/esp32"),
+  gasTh:+store.get("gasTh",2000), histLen:12
+};
+
+const METRICS={temp:{min:-40,max:80,unit:"°C"},humi:{min:0,max:100,unit:"%"},gas:{min:0,max:4095,unit:""}};
+
+const CONTROLS=[
+  {title:"pump",t:"cmd/pump",opts:[["ON","ON"],["OFF","OFF"],["AUTO","AUTO"]]},
+  {title:"door",t:"cmd/servo",opts:[["OPEN","open"],["CLOSE","close"],["TOGGLE","toggle"]]},
+  {title:"LED",t:"cmd/led",opts:[["RED","red"],["YELLOW","yellow"],["BLUE","blue"],["AUTO","ledAuto"]]}
+];
+const TOPICS=[["temp",0,"°C"],["humi",0,"%"],["gas",0,"0 - 4095"],["alarm",0,"ALARM / OK"],["pump",0,"ON / OFF"],["pumpmode",0,"AUTO / MANUAL"],["servo",0,"OPEN / CLOSE"],["led",0,"RED / YELLOW / BLUE"],["card",0,"UID"],["cmd/pump",1,"ON / OFF / AUTO"],["cmd/servo",1,"OPEN / CLOSE / TOGGLE"],["cmd/led",1,"RED / YELLOW / BLUE / AUTO"]];
+
+/* ============ 2. ĐA NGÔN NGỮ ============ */
+const L={
+vi:{tDash:"Tổng quan",tProj:"Dự án",tSet:"Cài đặt",hi1:"Chào buổi sáng",hi2:"Chào buổi chiều",hi3:"Chào buổi tối",friend:"bạn",
+ sub:"Theo dõi và điều khiển mô hình ESP32 trên một trang.",pump:"Máy bơm",mode:"Chế độ",servo:"Servo",card:"Thẻ",door:"Servo (cửa)",
+ temp:"Nhiệt độ",humi:"Độ ẩm",gas:"Gas",alarm:"Cảnh báo",chart:"Số liệu theo thời gian",log:"Nhật ký",ctrl:"Điều khiển",ctrlSub:"Lệnh gửi qua MQTT tới ESP32",
+ open:"Mở",close:"Đóng",toggle:"Đảo",red:"Đỏ",yellow:"Vàng",blue:"Xanh",ledAuto:"Tự đổi",
+ th:"Ngưỡng cảnh báo",thTxt1:"Bơm tự bật khi trên 35°C. Còi kêu khi gas từ",thTxt2:"trở lên.",
+ ty_bar:"Cột",ty_line:"Đường",ty_area:"Vùng",gauges:"Đồng hồ đo",ratio:"Thống kê",rAlarm:"Gas an toàn / báo động",rPump:"Bơm bật / tắt",safe:"An toàn",
+ bnNo:"Chưa kết nối được broker MQTT nên lệnh không gửi đi được. Hãy mở file bằng trình duyệt (không phải khung xem trước) và kiểm tra mạng.",
+ bnDev:"Đã kết nối broker nhưng ESP32 chưa gửi dữ liệu. Hãy bấm Start trong Wokwi và kiểm tra topic gốc có trùng nhau không.",toastOk:"Đã gửi lệnh",toastNo:"Chưa gửi được: chưa kết nối",
+ ON:"BẬT",OFF:"TẮT",AUTO:"Tự động",MANUAL:"Thủ công",OPEN:"Mở",CLOSE:"Đóng",RED:"Đỏ",YELLOW:"Vàng",BLUE:"Xanh",ALARM:"BÁO ĐỘNG",OK:"An toàn",none:"chưa quẹt",
+ connOk:"Đã kết nối",connTry:"Đang kết nối...",connRe:"Đang kết nối lại...",connLost:"Mất kết nối",
+ pName:"Tên dự án của bạn",pDesc:"Bấm vào đây để viết mô tả dự án: mục tiêu, cách hoạt động, nhóm thực hiện.",flow:"Luồng dữ liệu",hw:"Phần cứng",
+ sName:"Tên hiển thị",sBase:"Topic gốc (trùng TOPIC_BASE trong code ESP32)",sGas:"Ngưỡng gas (hiển thị)",save:"Lưu cài đặt",
+ dir:["Topic","Hướng","Nội dung"],sent:"Gửi lệnh",gasLog:"Gas",pumpLog:"Máy bơm",cardLog:"Quẹt thẻ",brokerOk:"Đã kết nối broker",
+ hwList:[["DHT22","Đo nhiệt độ, độ ẩm"],["Cảm biến gas","Báo động gas + còi"],["Relay","Điều khiển máy bơm"],["RFID MFRC522","Quẹt thẻ mở servo"],["Servo","Cửa"],["LCD + OLED","Hiển thị tại mô hình"]]},
+en:{tDash:"Overview",tProj:"Project",tSet:"Settings",hi1:"Good morning",hi2:"Good afternoon",hi3:"Good evening",friend:"there",
+ sub:"Monitor and control your ESP32 model on one page.",pump:"Water pump",mode:"Mode",servo:"Servo",card:"Card",door:"Servo (door)",
+ temp:"Temperature",humi:"Humidity",gas:"Gas",alarm:"Alarm",chart:"Readings over time",log:"Activity log",ctrl:"Control",ctrlSub:"Commands sent to ESP32 via MQTT",
+ open:"Open",close:"Close",toggle:"Toggle",red:"Red",yellow:"Yellow",blue:"Blue",ledAuto:"Cycle",
+ th:"Alert thresholds",thTxt1:"Pump turns on above 35°C. Buzzer sounds when gas reaches",thTxt2:"or more.",
+ ty_bar:"Bar",ty_line:"Line",ty_area:"Area",gauges:"Gauges",ratio:"Statistics",rAlarm:"Gas safe / alarm",rPump:"Pump on / off",safe:"Safe",
+ bnNo:"Can't reach the MQTT broker, so commands can't be sent. Open the file in a normal browser (not a preview pane) and check your network.",
+ bnDev:"Connected to the broker, but the ESP32 isn't sending data. Press Start in Wokwi and check that the base topic matches.",toastOk:"Command sent",toastNo:"Not sent: not connected",
+ ON:"ON",OFF:"OFF",AUTO:"Auto",MANUAL:"Manual",OPEN:"Open",CLOSE:"Closed",RED:"Red",YELLOW:"Yellow",BLUE:"Blue",ALARM:"ALARM",OK:"Safe",none:"no scan yet",
+ connOk:"Connected",connTry:"Connecting...",connRe:"Reconnecting...",connLost:"Disconnected",
+ pName:"Your project name",pDesc:"Click here to describe your project: goals, how it works, team.",flow:"Data flow",hw:"Hardware",
+ sName:"Display name",sBase:"Base topic (must match TOPIC_BASE in ESP32 code)",sGas:"Gas threshold (display)",save:"Save settings",
+ dir:["Topic","Direction","Payload"],sent:"Sent",gasLog:"Gas",pumpLog:"Pump",cardLog:"Card scanned",brokerOk:"Connected to broker",
+ hwList:[["DHT22","Temperature & humidity"],["Gas sensor","Gas alarm + buzzer"],["Relay","Pump control"],["RFID MFRC522","Card swipe opens servo"],["Servo","Door"],["LCD + OLED","On-model display"]]}
+};
+
+Object.assign(L.vi,{tHome:"Trang chủ",tImg:"Cài đặt",hTitle:"Vườn thông minh",hLevel:"Vườn khỏe mạnh",hPract:"Lịch tưới nước",hWk:"Lần / ngày",
+ hPlants:"cây",hLiter:"lít/tháng",hSun:"nắng",
+ hBook:"Lịch chăm sóc",hSearch:"Nhập từ khóa tìm kiếm...",hMore:"Xem thêm",hConf:"cây đã hoàn tất",paid:"XONG",unpaid:"CHỜ",
+ hInv:"Đất đang khô, nên bón phân và tưới thêm hôm nay!",hAccept:"Chấp nhận",hAccepted:"Đã nhận",hCourse:"Khu vườn chính",hDist:"Tổng diện tích",hYards:"m²",
+ hPutt:"Độ ẩm không khí",hPutts:"%",hFw:"Cây khỏe mạnh",hStrokes:"Tuần tuổi",hSoil:"Độ ẩm đất",hPlant:"Cà chua bi",hZone:"Khu A · Nhà kính",
+ hNoMap:"Chưa có ảnh sơ đồ vườn. Vào tab Cài đặt để tải lên.",
+ wd5:["T2","T3","T4","T5","T6"],wd7:["CN","T2","T3","T4","T5","T6","T7"],
+ sImgT:"Cài đặt ảnh trang chủ",sImgD:"Ảnh được lưu ngay trong trình duyệt này (tự nén nhỏ lại).",sCover:"Ảnh bìa",sCoverD:"Ảnh nền rộng phía trên trang chủ. Nên dùng ảnh ngang (ví dụ toàn cảnh khu vườn), tỉ lệ khoảng 16:6.",
+ sMap:"Ảnh sơ đồ vườn",sMapD:"Ảnh sơ đồ/bản đồ khu vườn ở thẻ bên phải. Nên dùng ảnh dọc, tỉ lệ khoảng 3:4.",pick:"Chọn ảnh",remove:"Xóa ảnh",noImg:"Chưa có ảnh",
+ imgOk:"Đã lưu ảnh",imgBig:"Ảnh quá nặng, trình duyệt không lưu được",imgBad:"Không đọc được ảnh",
+ tLogin:"Đăng nhập",tReg:"Đăng ký",logout:"Đăng xuất",needLogin:"Chưa đăng nhập",
+ aUser:"Tên đăng nhập",aPass:"Mật khẩu",aPass2:"Nhập lại mật khẩu",aName:"Tên hiển thị (không bắt buộc)",
+ aHintU:"3-20 ký tự: chữ, số, dấu _ hoặc .",aHintP:"Ít nhất 6 ký tự",aNoAcc:"Chưa có tài khoản?",aHasAcc:"Đã có tài khoản?",
+ aNote:"Hãy đăng nhập hoặc đăng ký để sử dụng tính năng này.",aWelcome:"Xin chào",aBye:"Đã đăng xuất",
+ e_user_fmt:"Tên đăng nhập 3-20 ký tự, chỉ gồm chữ, số, _ và .",e_pass_short:"Mật khẩu phải từ 6 ký tự trở lên.",e_exists:"Tên đăng nhập này đã có người dùng.",
+ e_cred:"Sai tên đăng nhập hoặc mật khẩu.",e_many:"Thử quá nhiều lần, vui lòng đợi 15 phút.",e_match:"Hai mật khẩu không khớp.",
+ e_net:"Không kết nối được máy chủ. Hãy chạy server (npm start) rồi mở http://localhost:3000"});
+Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"Healthy garden",hPract:"Watering schedule",hWk:"Times / day",
+ hPlants:"plants",hLiter:"L/month",hSun:"sun",
+ hBook:"Care schedule",hSearch:"Enter your search request...",hMore:"See more",hConf:"plants completed",paid:"DONE",unpaid:"PENDING",
+ hInv:"Soil is getting dry, fertilize and water extra today!",hAccept:"Accept",hAccepted:"Accepted",hCourse:"Main garden",hDist:"Total area",hYards:"m²",
+ hPutt:"Air humidity",hPutts:"%",hFw:"Healthy plants",hStrokes:"Weeks old",hSoil:"Soil moisture",hPlant:"Cherry tomato",hZone:"Zone A · Greenhouse",
+ hNoMap:"No garden map yet. Upload one in Settings.",
+ wd5:["Mon","Tue","Wed","Thu","Fri"],wd7:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+ sImgT:"Home page image settings",sImgD:"Images are stored in this browser (automatically compressed).",sCover:"Cover image",sCoverD:"Wide background at the top of Home. Use a landscape image (e.g. a garden panorama), about 16:6.",
+ sMap:"Garden map image",sMapD:"Garden layout/map in the right card. Use a portrait image, about 3:4.",pick:"Choose image",remove:"Remove",noImg:"No image yet",
+ imgOk:"Image saved",imgBig:"Image too large for browser storage",imgBad:"Can't read this image",
+ tLogin:"Log in",tReg:"Sign up",logout:"Log out",needLogin:"Not signed in",
+ aUser:"Username",aPass:"Password",aPass2:"Confirm password",aName:"Display name (optional)",
+ aHintU:"3-20 characters: letters, digits, _ or .",aHintP:"At least 6 characters",aNoAcc:"No account yet?",aHasAcc:"Already have an account?",
+ aNote:"Please log in or sign up to use this feature.",aWelcome:"Welcome",aBye:"Logged out",
+ e_user_fmt:"Username must be 3-20 characters: letters, digits, _ and .",e_pass_short:"Password must be at least 6 characters.",e_exists:"This username is already taken.",
+ e_cred:"Wrong username or password.",e_many:"Too many attempts, please wait 15 minutes.",e_match:"Passwords do not match.",
+ e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3000"});
+
+const PRACT=[3,0,3,4,0];
+const BOOKINGS=[
+ {id:1,mo:{vi:"THÁNG 12",en:"DECEMBER"},dw:3,d:"30",hot:true,time:"06:00 - 06:30",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},name:{vi:"Tưới rau cải",en:"Water leafy greens"},ic:"🥬",paid:true,n:5,cf:"6/8",c:"#5aa02c"},
+ {id:2,mo:{vi:"THÁNG 12",en:"DECEMBER"},dw:4,d:"31",time:"17:00 - 17:30",loc:{vi:"Khu B, nhà kính",en:"Zone B, greenhouse"},name:{vi:"Phun sương lan",en:"Mist orchids"},ic:"🌸",paid:false,n:3,cf:"4/4",c:"#c76a9a"},
+ {id:3,mo:{vi:"THÁNG 1",en:"JANUARY"},dw:5,d:"01",time:"07:00 - 08:00",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},invite:true,from:{vi:"Hệ thống",en:"System"},name:{vi:"Bón phân cà chua",en:"Fertilize tomatoes"},ic:"🍅",c:"#d9503a"},
+ {id:4,mo:{vi:"THÁNG 1",en:"JANUARY"},dw:6,d:"02",time:"16:00 - 16:30",loc:{vi:"Khu C, sân thượng",en:"Zone C, rooftop"},name:{vi:"Cắt tỉa hoa hồng",en:"Prune roses"},ic:"🌹",paid:true,n:3,cf:"4/6",c:"#c0504d"}
+];
+
+/* ============ 3. ỨNG DỤNG VUE ============ */
+createApp({
+  setup(){
+    const lang=ref(store.get("lang","vi")), tab=ref("home");
+    const T=k=>L[lang.value][k]??k, tv=v=>v?T(v):"--";
+    const fmt=(v,u,d)=>v===null?"--":(+v).toFixed(d)+u;
+    const toggleLang=()=>{lang.value=lang.value==="vi"?"en":"vi";store.set("lang",lang.value)};
+
+    const toastOn=ref(false), toastMsg=ref(""); let tt;
+    const toast=m=>{toastMsg.value=m;toastOn.value=true;clearTimeout(tt);tt=setTimeout(()=>toastOn.value=false,2200)};
+
+    /* ---------- ĐĂNG NHẬP ---------- */
+    const user=ref(null), token=ref(store.get("token",""));
+    const authOpen=ref(false), authMode=ref("login"), authErr=ref(""), authNote=ref(""), authBusy=ref(false);
+    const af=reactive({username:"",password:"",confirm:"",name:""});
+
+    async function api(path,opt={}){
+      const r=await fetch(API+path,{
+        method:opt.method||"GET",
+        headers:{"Content-Type":"application/json",...(token.value?{Authorization:"Bearer "+token.value}:{})},
+        body:opt.body?JSON.stringify(opt.body):undefined});
+      const d=await r.json().catch(()=>({}));
+      if(!r.ok)throw Object.assign(new Error(d.error||"err"),{code:d.error,status:r.status});
+      return d;
+    }
+    function openAuth(mode,note){authMode.value=mode;authErr.value="";authNote.value=note||"";af.password="";af.confirm="";authOpen.value=true}
+    function setMode(m){authMode.value=m;authErr.value="";authNote.value=""}
+    function go(t){
+      if(!user.value&&t!=="home"){openAuth("login",T("aNote"));return}
+      tab.value=t;
+    }
+    function setSession(d){
+      token.value=d.token;store.set("token",d.token);user.value=d.user;
+      authOpen.value=false;af.username="";af.password="";af.confirm="";af.name="";
+      connectMqtt();toast(T("aWelcome")+", "+d.user.name);
+    }
+    async function submitAuth(){
+      authErr.value="";
+      if(authMode.value==="register"&&af.password!==af.confirm){authErr.value=T("e_match");return}
+      authBusy.value=true;
+      try{
+        const d=await api(authMode.value==="login"?"/api/login":"/api/register",
+          {method:"POST",body:{username:af.username.trim(),password:af.password,name:af.name.trim()}});
+        setSession(d);
+      }catch(e){authErr.value=e.code?T("e_"+e.code):T("e_net")}
+      authBusy.value=false;
+    }
+    function logout(){
+      token.value="";store.set("token","");user.value=null;
+      disconnectMqtt();tab.value="home";toast(T("aBye"));
+    }
+
+    /* ---------- trạng thái thiết bị ---------- */
+    const s=reactive({temp:null,humi:null,gas:null,alarm:null,pump:null,mode:null,servo:null,led:null,ledAuto:true,card:null});
+    const hist=reactive({temp:[],humi:[],gas:[]});
+    const cnt=reactive({safe:0,alarm:0,on:0,off:0});
+    const logs=ref([]), metric=ref("temp"), type=ref("bar");
+    const addLog=t=>{logs.value.unshift(new Date().toLocaleTimeString("en-GB")+"  "+t);logs.value.length=Math.min(logs.value.length,50)};
+    const push=(k,v)=>{hist[k].push({v,t:Date.now()});if(hist[k].length>CFG.histLen)hist[k].shift()};
+
+    const HANDLERS={
+      temp:v=>{s.temp=+v;push("temp",+v);if(s.pump)s.pump==="ON"?cnt.on++:cnt.off++},
+      humi:v=>{s.humi=+v;push("humi",+v)},
+      gas:v=>{s.gas=+v;push("gas",+v);s.alarm==="ALARM"?cnt.alarm++:cnt.safe++},
+      alarm:v=>{if(s.alarm!==v)addLog(T("gasLog")+": "+T(v));s.alarm=v},
+      pump:v=>{if(s.pump!==v)addLog(T("pumpLog")+": "+T(v));s.pump=v},
+      pumpmode:v=>{s.mode=v},
+      servo:v=>{if(s.servo!==v)addLog(T("servo")+": "+T(v));s.servo=v},
+      led:v=>{s.led=v},
+      card:v=>{s.card=v;addLog(T("cardLog")+" "+v)}
+    };
+
+    /* ---------- MQTT: chỉ kết nối SAU khi đăng nhập ---------- */
+    const online=ref(false), connKey=ref("needLogin"), lastData=ref(0), now=ref(Date.now());
+    let client=null;
+    function connectMqtt(){
+      if(client)return;
+      connKey.value="connTry";
+      client=mqtt.connect(CFG.broker,{clientId:"web-"+Math.random().toString(16).slice(2,8),reconnectPeriod:3000});
+      client.on("connect",()=>{online.value=true;connKey.value="connOk";client.subscribe(CFG.base+"/#");addLog(T("brokerOk"))});
+      client.on("reconnect",()=>{online.value=false;connKey.value="connRe"});
+      client.on("close",()=>{online.value=false;if(client)connKey.value="connLost"});
+      client.on("message",(topic,payload)=>{
+        const h=HANDLERS[topic.slice(CFG.base.length+1)];
+        if(h){lastData.value=Date.now();h(payload.toString().trim())}
+      });
+    }
+    function disconnectMqtt(){
+      if(client){const c=client;client=null;c.end(true)}
+      online.value=false;connKey.value="needLogin";lastData.value=0;
+      Object.assign(s,{temp:null,humi:null,gas:null,alarm:null,pump:null,mode:null,servo:null,led:null,ledAuto:true,card:null});
+    }
+    setInterval(()=>now.value=Date.now(),1000);
+    const banner=computed(()=>!user.value?"":(!online.value?T("bnNo"):(now.value-lastData.value>8000?T("bnDev"):"")));
+
+    /* ---------- gửi lệnh ---------- */
+    function send(t,m){
+      if(!user.value||!client||!online.value){toast(T("toastNo"));return}
+      client.publish(CFG.base+"/"+t,m,{qos:0},err=>toast(err?T("toastNo"):T("toastOk")+": "+t.replace("cmd/","")+" "+m));
+      addLog(T("sent")+": "+t+" = "+m);
+      if(t==="cmd/pump"){s.mode=m==="AUTO"?"AUTO":"MANUAL";if(m!=="AUTO")s.pump=m}
+      else if(t==="cmd/servo"&&m!=="TOGGLE")s.servo=m;
+      else if(t==="cmd/led"){s.ledAuto=m==="AUTO";if(m!=="AUTO")s.led=m}
+    }
+    function isOn(t,m){
+      if(t==="cmd/pump")return m==="AUTO"?s.mode==="AUTO":(s.mode==="MANUAL"&&s.pump===m);
+      if(t==="cmd/servo")return m!=="TOGGLE"&&s.servo===m;
+      if(t==="cmd/led")return m==="AUTO"?s.ledAuto:(!s.ledAuto&&s.led===m);
+      return false;
+    }
+
+    /* ---------- dữ liệu biểu đồ ---------- */
+    const m=computed(()=>METRICS[metric.value]);
+    const series=computed(()=>{
+      const h=hist[metric.value],n=CFG.histLen,off=n-h.length,{min,max}=m.value;
+      return Array.from({length:n},(_,i)=>{const d=h[i-off];
+        return d?{v:d.v,p:Math.max(4,Math.min(100,(d.v-min)/(max-min)*100)),t:new Date(d.t).toLocaleTimeString("en-GB")}:{p:6}});
+    });
+    const pts=computed(()=>series.value.map((d,i)=>d.v===undefined?null:{x:(i+.5)/CFG.histLen*100,y:100-d.p,v:d.v}).filter(Boolean));
+    const linePts=computed(()=>pts.value.map(p=>p.x+","+p.y).join(" "));
+    const areaPts=computed(()=>pts.value.length?pts.value[0].x+",100 "+linePts.value+" "+pts.value.at(-1).x+",100":"");
+    const last=computed(()=>series.value.at(-1)?.v!==undefined?series.value.at(-1):null);
+    const isAlarm=computed(()=>s.alarm==="ALARM");
+    const gauges=computed(()=>[
+      ["temp",s.temp,1,s.temp>35],["humi",s.humi,0,false],["gas",s.gas,0,isAlarm.value]
+    ].map(([k,v,d,warn])=>{const {min,max,unit}=METRICS[k];
+      return {label:T(k),warn,f:v===null?0:Math.max(0,Math.min(1,(v-min)/(max-min))),text:v===null?"--":(+v).toFixed(d)+unit}}));
+    const donuts=computed(()=>[
+      {label:T("rAlarm"),a:cnt.safe,b:cnt.alarm,la:T("safe"),lb:T("ALARM"),ca:"#8fe21f",cb:"#d33a3a"},
+      {label:T("rPump"),a:cnt.on,b:cnt.off,la:T("ON"),lb:T("OFF"),ca:"#8fe21f",cb:"#d5d9d0"}
+    ].map(d=>({...d,pa:d.a+d.b?d.a/(d.a+d.b)*100:0})));
+
+    /* ---------- tab Dự án + cài đặt ---------- */
+    const greet=computed(()=>{const h=new Date().getHours();return T(h<11?"hi1":h<18?"hi2":"hi3")+", "+(CFG.name||(user.value&&user.value.name)||T("friend"))});
+    const brokerShort=CFG.broker.replace(/^wss?:\/\//,"").replace("/mqtt","");
+    const texts=reactive(JSON.parse(store.get("texts","{}")));
+    const txt=k=>texts[lang.value+k]??T(k);
+    const saveText=(k,e)=>{if(!user.value)return;texts[lang.value+k]=e.target.textContent;store.set("texts",JSON.stringify(texts))};
+    const form=reactive({name:CFG.name,broker:CFG.broker,base:CFG.base,gasTh:CFG.gasTh});
+    const saveSettings=()=>{store.set("name",form.name);store.set("broker",form.broker);store.set("base",String(form.base).replace(/\/+$/,""));store.set("gasTh",form.gasTh);location.reload()};
+
+    /* ---------- Trang chủ + upload ảnh ---------- */
+    const imgs=reactive({cover:store.get("img_cover",""),map:store.get("img_map","")});
+    const pday=ref(3), bq=ref(""), accepted=ref(false);
+    const bookGroups=computed(()=>{
+      const q=bq.value.trim().toLowerCase(), out=[];
+      BOOKINGS.filter(b=>!q||(b.name[lang.value]+" "+(b.from?b.from[lang.value]:"")).toLowerCase().includes(q)).forEach(b=>{
+        let g=out.find(x=>x.mo.en===b.mo.en); if(!g){g={mo:b.mo,items:[]};out.push(g)} g.items.push(b)});
+      return out;
+    });
+    const readImg=(file,max)=>new Promise((res,rej)=>{
+      const r=new FileReader();
+      r.onload=()=>{const im=new Image();
+        im.onload=()=>{const sc=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");
+          c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);
+          c.getContext("2d").drawImage(im,0,0,c.width,c.height);res(c.toDataURL("image/webp",.85))};
+        im.onerror=rej;im.src=r.result};
+      r.onerror=rej;r.readAsDataURL(file)});
+    async function upload(kind,e){
+      const f=e.target.files[0];e.target.value="";if(!f)return;
+      try{
+        const d=await readImg(f,kind==="cover"?1800:1000);
+        try{localStorage.setItem("img_"+kind,d)}catch(x){toast(T("imgBig"));return}
+        imgs[kind]=d;toast(T("imgOk"));
+      }catch(x){toast(T("imgBad"))}
+    }
+    function delImg(kind){imgs[kind]="";try{localStorage.removeItem("img_"+kind)}catch(e){}}
+
+    /* ---------- khởi động: nếu đã có token thì kiểm tra với server ---------- */
+    if(token.value){
+      api("/api/me").then(d=>{user.value=d.user;connectMqtt()})
+        .catch(()=>{token.value="";store.set("token","")});
+    }
+
+    return {user,authOpen,authMode,authErr,authNote,authBusy,af,openAuth,setMode,go,submitAuth,logout,
+      imgs,upload,delImg,PRACT,pday,bq,accepted,bookGroups,
+      lang,tab,T,tv,fmt,toggleLang,s,logs,metric,type,online,connKey,banner,send,isOn,toastOn,toastMsg,
+      m,series,pts,linePts,areaPts,last,isAlarm,gauges,donuts,greet,brokerShort,txt,saveText,form,saveSettings,
+      CFG,METRICS,CONTROLS,TOPICS};
+  }
+}).mount("#app");
+</script>
+</body>
+</html>
