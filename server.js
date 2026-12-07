@@ -6,10 +6,16 @@ const path = require("path");
 const crypto = require("crypto");
 
 const PORT = process.env.PORT || 3000;
-const DB_FILE = path.join(__dirname, "users.json");
-const SECRET_FILE = path.join(__dirname, ".secret");
+const DATA_DIR = process.env.DATA_DIR || __dirname;   // đổi thư mục lưu dữ liệu nếu gắn ổ đĩa trên Render
+const DB_FILE = path.join(DATA_DIR, "users.json");
+const SITE_FILE = path.join(DATA_DIR, "site.json");
+const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+const loadSite = () => { try { return JSON.parse(fs.readFileSync(SITE_FILE, "utf8")); } catch { return {}; } };
+const saveSite = (s) => { s.v = Date.now(); fs.writeFileSync(SITE_FILE + ".tmp", JSON.stringify(s)); fs.renameSync(SITE_FILE + ".tmp", SITE_FILE); return s.v; };
+const SECRET_FILE = path.join(DATA_DIR, ".secret");
 
-/* Khóa bí mật ký token: tự tạo 1 lần rồi lưu lại */
+/* Khóa bí mật ký token: ưu tiên biến môi trường JWT_SECRET, không có thì tự tạo 1 lần rồi lưu lại */
 let SECRET = process.env.JWT_SECRET;
 if (!SECRET) {
   try { SECRET = fs.readFileSync(SECRET_FILE, "utf8"); }
@@ -33,6 +39,7 @@ function limiter(req, res, next) {
   arr.push(now); hits.set(req.ip, arr); next();
 }
 
+/* Chỉ cần đăng nhập là được sửa nội dung (không phân quyền admin) */
 function auth(req, res, next) {
   const h = req.headers.authorization || "";
   try {
@@ -42,13 +49,14 @@ function auth(req, res, next) {
 }
 
 const app = express();
-app.use(express.json({ limit: "10kb" }));
+app.set("trust proxy", 1);   // Render đặt proxy phía trước: lấy đúng IP từng người dùng
+app.use(express.json({ limit: "200kb" }));
 
 /* CORS: để mở file index.html trực tiếp vẫn gọi được API */
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,PUT,DELETE,OPTIONS");
   if (req.method === "OPTIONS") return res.sendStatus(204);
   next();
 });
@@ -94,6 +102,93 @@ app.get("/api/me", auth, (req, res) => {
   res.json({ user: pub(user) });
 });
 
+/* ===== NỘI DUNG TRANG WEB: ai cũng đọc được, người đã đăng nhập thì sửa được ===== */
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+
+const cleanSched = (arr) => (Array.isArray(arr) ? arr : []).slice(0, 100).map((b) => ({
+  id: Number(b.id) || Date.now(),
+  name: String(b.name || "").slice(0, 40),
+  loc: String(b.loc || "").slice(0, 40),
+  time: /^\d{2}:\d{2}$/.test(b.time) ? b.time : "06:00",
+  dur: Math.max(1, Math.min(180, Number(b.dur) || 30)),
+  days: (Array.isArray(b.days) ? b.days : []).map(Number).filter((d) => d >= 0 && d <= 6),
+  note: String(b.note || "").slice(0, 80),
+  on: b.on !== false
+})).filter((b) => b.name && b.days.length);
+
+const cleanTexts = (t) => {
+  const o = {};
+  if (t && typeof t === "object")
+    for (const k of Object.keys(t).slice(0, 50)) o[k.slice(0, 30)] = String(t[k]).slice(0, 1000);
+  return o;
+};
+
+app.get("/api/site", (req, res) => {
+  const s = loadSite();
+  res.setHeader("Cache-Control", "no-store");
+  res.json({ v: s.v || 0, schedules: s.schedules || [], texts: s.texts || {},
+             cover: s.cover || "", map: s.map || "", video: s.video || "" });
+});
+
+app.put("/api/site", auth, (req, res) => {
+  const s = loadSite();
+  if (own(req.body, "schedules")) s.schedules = cleanSched(req.body.schedules);
+  if (own(req.body, "texts")) s.texts = cleanTexts(req.body.texts);
+  res.json({ v: saveSite(s) });
+});
+
+/* Upload ảnh/video: nhận file thô (không cần multer), ghi thẳng ra đĩa */
+const IMG_TYPES = { "image/webp": "webp", "image/jpeg": "jpg", "image/png": "png" };
+const KINDS = {
+  cover: { max: 8 * 1024 * 1024, types: IMG_TYPES },
+  map:   { max: 8 * 1024 * 1024, types: IMG_TYPES },
+  video: { max: 200 * 1024 * 1024, types: { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "mp4" }}
+};
+
+app.put("/api/upload/:kind", auth, (req, res) => {
+  const kind = req.params.kind;
+  if (!own(KINDS, kind)) return res.status(404).json({ error: "kind" });
+  const k = KINDS[kind];
+  const type = String(req.headers["content-type"] || "").split(";")[0].trim().toLowerCase();
+  if (!own(k.types, type)) return res.status(415).json({ error: "type" });
+  if (Number(req.headers["content-length"] || 0) > k.max) return res.status(413).json({ error: "big" });
+
+  const fname = kind + "-" + Date.now() + "." + k.types[type];
+  const tmp = path.join(UPLOAD_DIR, fname + ".part");
+  const out = fs.createWriteStream(tmp);
+  let size = 0, done = false;
+  const fail = (status, code) => {
+    if (done) return; done = true;
+    req.unpipe(out); out.destroy(); fs.unlink(tmp, () => {});
+    if (!res.headersSent) res.status(status).json({ error: code });
+  };
+  req.on("data", (c) => { size += c.length; if (size > k.max) fail(413, "big"); });
+  req.on("aborted", () => fail(400, "abort"));
+  req.on("error", () => fail(400, "abort"));
+  out.on("error", () => fail(500, "write"));
+  out.on("finish", () => {
+    if (done) return;
+    if (!size) return fail(400, "empty");
+    done = true;
+    fs.renameSync(tmp, path.join(UPLOAD_DIR, fname));
+    const s = loadSite();
+    if (s[kind]) fs.unlink(path.join(UPLOAD_DIR, path.basename(s[kind])), () => {});  // xóa file cũ
+    s[kind] = "/uploads/" + fname;
+    res.json({ url: s[kind], v: saveSite(s) });
+  });
+  req.pipe(out);
+});
+
+app.delete("/api/upload/:kind", auth, (req, res) => {
+  const kind = req.params.kind;
+  if (!own(KINDS, kind)) return res.status(404).json({ error: "kind" });
+  const s = loadSite();
+  if (s[kind]) fs.unlink(path.join(UPLOAD_DIR, path.basename(s[kind])), () => {});
+  s[kind] = "";
+  res.json({ v: saveSite(s) });
+});
+
+app.use("/uploads", express.static(UPLOAD_DIR, { maxAge: "7d", immutable: true }));  // hỗ trợ tua video
 /* Phục vụ giao diện web */
 app.use(express.static(path.join(__dirname, "public")));
 
