@@ -67,6 +67,7 @@ h2.pg{font-size:22px;font-weight:600;letter-spacing:-.02em}
 .gws{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1;align-content:center}
 .gg{display:grid;gap:3px;justify-items:center;text-align:center}.gg svg{width:100%;max-width:130px}
 .gg path{fill:none;stroke-width:12;stroke-linecap:round}.gg circle{fill:none;stroke-width:6}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 3px 0 2px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:190px}
 .donuts{grid-template-columns:1fr 1fr}.donuts .gg svg{max-width:80px}
 .log{list-style:none;overflow:auto;flex:1;min-height:0;margin-top:6px}
@@ -83,6 +84,7 @@ h2.pg{font-size:22px;font-weight:600;letter-spacing:-.02em}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}th{color:var(--mute);font-weight:500;border:0}
 code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px;border-radius:6px;font-size:12px}
 .flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}.flow span{background:var(--soft);padding:9px 14px;border-radius:12px;font-weight:500}
+.flow .ar{display:block;width:24px;height:2px;background:#c9cdc5;border-radius:2px}
 .field{display:grid;gap:6px;margin-bottom:12px}.field input{border:1px solid #d9dcd5;border-radius:12px;padding:10px 12px;background:#fff}
 @media(max-width:1000px){.app{height:auto}.dash{grid-template-columns:1fr}.c1,.c2,.c3{min-height:auto}.chart{min-height:220px}.pair,.grid2{grid-template-columns:1fr;height:auto}.grow{flex:none}}
 
@@ -113,23 +115,26 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .hm-bk{padding:2px 4px;min-width:0;display:flex;flex-direction:column;min-height:0}
 .hm-bkh{display:flex;align-items:center;gap:14px;margin-bottom:2px;flex-wrap:wrap}
 .hm-bkh h3{font-size:19px;font-weight:500}
-.hm-plus{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;color:#666}
 .hm-bkh input{flex:1;min-width:140px;border:0;border-left:1px solid #d5d9d0;background:transparent;padding:6px 12px;outline:0}
+.hm-clock{display:grid;gap:1px;padding-left:14px;border-left:1px solid #d5d9d0;line-height:1.15}
+.hm-clock b{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--or);letter-spacing:-.01em}
+.hm-clock span{font-size:11px;color:var(--mute);text-transform:capitalize;white-space:nowrap}
+.hm-list{flex:1;min-height:0;overflow:auto}
 .hm-mo{font-size:11px;color:var(--mute);margin:8px 0 5px;letter-spacing:.04em}
 .hm-row{display:grid;grid-template-columns:84px 190px minmax(0,1fr) auto;align-items:center;background:rgba(255,255,255,.55);border-radius:16px;padding:7px 14px;margin-bottom:6px;gap:0}
 .hm-row.inv{background:#fff}
+.hm-row.today{box-shadow:inset 3px 0 0 var(--or)}
 .hm-d{text-align:center;display:grid;gap:0;padding-right:12px;border-right:1px solid #dde0d9}.hm-d small{color:var(--mute);font-size:12px}.hm-d b{font-size:19px;font-weight:500}.hm-d.hot small,.hm-d.hot b{color:var(--or)}
 .hm-tl{padding:0 14px;display:grid;gap:4px;font-size:12px;border-right:1px solid #dde0d9}
 .hm-tm{display:flex;align-items:center;gap:10px;padding-left:14px;min-width:0}
-.hm-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;font-size:16px}
+.hm-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none;font-size:15px;text-transform:uppercase}
 .hm-av.n{background:#e1e5dc;color:#333;margin-left:-18px;font-weight:500;font-size:12px}
 .hm-tm b{font-weight:600;font-size:14px}
-.hm-tag{font-style:normal;font-size:10px;font-weight:600;background:#1b2314;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}.hm-tag.u{background:#c9cdc5;color:#fff}
-.hm-ac{display:flex;gap:18px;padding:0 8px}.hm-ac button{font-size:17px}
+.hm-tag{font-style:normal;font-size:10px;font-weight:600;background:#1b2314;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px;text-transform:uppercase}.hm-tag.u{background:#c9cdc5;color:#fff}.hm-tag.o{background:var(--or)}
+.hm-ac{display:flex;gap:6px;padding:0 8px}.hm-ac button{font-size:12px;font-weight:600;background:var(--soft);border-radius:99px;padding:6px 12px}
 .hm-acc{background:linear-gradient(180deg,var(--or2),var(--or));color:#fff;font-weight:600;border-radius:99px;padding:11px 30px;font-size:14px;box-shadow:0 6px 16px rgba(232,80,26,.3)}
 .hm-co{background:rgba(255,255,255,.7);border-radius:24px;padding:14px;display:flex;flex-direction:column;min-height:0}
 .hm-coh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.hm-coh h3{font-size:18px;font-weight:500}
-.hm-ex{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .hm-cob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;flex:1;min-height:0}
 .hm-map{height:100%;min-height:120px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8cbf5a 0,#4e8a2a 55%,#2f5f1a 100%);display:grid;place-items:center;text-align:center;color:#fff;font-size:12px;padding:12px}
 .hm-map img{width:100%;height:100%;object-fit:cover;display:block}
@@ -137,7 +142,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .hm-ss div{border-bottom:1px solid #e3e6df;padding-bottom:6px;font-size:12px;color:var(--mute)}.hm-ss div:last-child{border:0}
 .hm-ss b{display:block;font-size:20px;font-weight:600;color:var(--ink);margin-top:2px}.hm-ss b small{font-size:12px;font-weight:500}
 .hm-pl{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;margin-top:10px}
-.hm-pl .hm-av{background:#e9f4d8}.hm-pl>div:nth-child(2){flex:1;min-width:0}.hm-pl b{display:block}
+.hm-pl .hm-av{background:#e9f4d8;color:#3f7a22}.hm-pl>div:nth-child(2){flex:1;min-width:0}.hm-pl b{display:block}
 .hm-pl .k{text-align:center;padding-left:10px;border-left:1px solid #e3e6df;font-size:11px;color:var(--mute)}.hm-pl .k b{font-size:14px;color:var(--ink)}
 
 @media(min-width:1001px){
@@ -152,7 +157,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .up-act{display:flex;gap:8px;flex-wrap:wrap}.up-act input{display:none}
 .btn.ghost{background:var(--soft)}
 
-/* NEW: tab Cài đặt ảnh vừa khít màn hình, không cần cuộn */
+/* tab Cài đặt ảnh vừa khít màn hình, không cần cuộn */
 .tab.imgtab{flex:1;min-height:0}
 .imgtab .grid2{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
 .imgtab .card{display:flex;flex-direction:column;min-height:0}
@@ -183,7 +188,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .mfoot{text-align:center;margin-top:12px;color:var(--mute)}
 .mfoot button{color:var(--ink);font-weight:600;text-decoration:underline}
 
-@media(max-width:1000px){.hm-hero,.hm-bot{grid-template-columns:1fr}.hm-mid{min-height:120px}.hm-row{grid-template-columns:70px 1fr;row-gap:10px}.hm-tl{border:0}.hm-tm,.hm-ac,.hm-acc{grid-column:1/-1;padding-left:0}}
+@media(max-width:1000px){.hm-hero,.hm-bot{grid-template-columns:1fr}.hm-mid{min-height:120px}.hm-row{grid-template-columns:70px 1fr;row-gap:10px}.hm-tl{border:0}.hm-tm,.hm-ac,.hm-acc{grid-column:1/-1;padding-left:0}.hm-list{overflow:visible}}
 </style>
 </head>
 <body>
@@ -193,14 +198,14 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     <div class="logo">ESP32 Hub</div>
     <div class="pills">
       <button :class="{on:tab==='home'}" @click="go('home')">{{T('tHome')}}</button>
-      <button :class="{on:tab==='dash',lock:!user}" @click="go('dash')">{{T('tDash')}}<span v-if="!user"> 🔒</span></button>
-      <button :class="{on:tab==='project',lock:!user}" @click="go('project')">{{T('tProj')}}<span v-if="!user"> 🔒</span></button>
-      <button :class="{on:tab==='img',lock:!user}" @click="go('img')">{{T('tImg')}}<span v-if="!user"> 🔒</span></button>
+      <button :class="{on:tab==='dash',lock:!user}" @click="go('dash')">{{T('tDash')}}</button>
+      <button :class="{on:tab==='project',lock:!user}" @click="go('project')">{{T('tProj')}}</button>
+      <button :class="{on:tab==='img',lock:!user}" @click="go('img')">{{T('tImg')}}</button>
     </div>
     <div class="right">
-      <button class="lang" @click="toggleLang">{{lang==='vi'?'VI · EN':'EN · VI'}}</button>
+      <button class="lang" @click="toggleLang">{{lang==='vi'?'VI / EN':'EN / VI'}}</button>
       <template v-if="user">
-        <span class="who">👤 {{user.name}}</span>
+        <span class="who">{{user.name}}</span>
         <button class="b1" @click="logout">{{T('logout')}}</button>
       </template>
       <div class="auth" v-else>
@@ -289,7 +294,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
                 <text x="21" y="23.5" text-anchor="middle" font-size="7" font-weight="600" fill="currentColor">{{d.a+d.b?Math.round(d.pa)+'%':'--'}}</text>
               </svg>
               <span class="muted">{{d.label}}</span>
-              <span class="muted"><b :style="{color:d.ca}">●</b> {{d.la}} {{d.a}} <b :style="{color:d.cb}">●</b> {{d.lb}} {{d.b}}</span>
+              <span class="muted"><i class="sw" :style="{background:d.ca}"></i>{{d.la}} {{d.a}} <i class="sw" :style="{background:d.cb}"></i>{{d.lb}} {{d.b}}</span>
             </div>
           </div>
         </div>
@@ -308,7 +313,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
         </template>
         <div class="lab">{{T('th')}}</div>
         <p class="muted">{{T('thTxt1')}} <b>{{CFG.gasTh}}</b> {{T('thTxt2')}}</p>
-        <p class="muted" style="margin-top:10px">{{CFG.base}}/# · {{brokerShort}}</p>
+        <p class="muted" style="margin-top:10px">{{CFG.base}}/# - {{brokerShort}}</p>
       </div>
      </div>
     </div>
@@ -319,12 +324,12 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     <h2 class="pg" contenteditable @blur="saveText('pName',$event)">{{txt('pName')}}</h2>
     <p class="sub" contenteditable style="margin:4px 0 14px" @blur="saveText('pDesc',$event)">{{txt('pDesc')}}</p>
     <div class="grid2">
-      <div class="card"><h3>{{T('flow')}}</h3><div class="flow"><span>ESP32</span>→<span>MQTT broker</span>→<span>Dashboard</span></div></div>
+      <div class="card"><h3>{{T('flow')}}</h3><div class="flow"><span>ESP32</span><i class="ar"></i><span>MQTT broker</span><i class="ar"></i><span>Dashboard</span></div></div>
       <div class="card"><h3>{{T('hw')}}</h3><table><tr v-for="r in T('hwList')"><td>{{r[0]}}</td><td>{{r[1]}}</td></tr></table></div>
       <div class="card" style="grid-column:1/-1"><h3>Topic MQTT</h3>
         <table>
           <tr><th v-for="h in T('dir')">{{h}}</th></tr>
-          <tr v-for="r in TOPICS"><td><code>{{CFG.base}}/{{r[0]}}</code></td><td>{{r[1]?'web → ESP32':'ESP32 → web'}}</td><td>{{r[2]}}</td></tr>
+          <tr v-for="r in TOPICS"><td><code>{{CFG.base}}/{{r[0]}}</code></td><td>{{r[1]?T('dirTo'):T('dirFrom')}}</td><td>{{r[2]}}</td></tr>
         </table>
       </div>
       <div class="card" style="max-width:480px"><h3 style="margin-bottom:12px">{{T('tSet')}}</h3>
@@ -364,11 +369,11 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     <div class="hm-hero" :style="imgs.cover?{backgroundImage:'url('+imgs.cover+')'}:{}">
       <div class="hm-l">
         <h1 class="hm-title" :contenteditable="!!user" @blur="saveText('hTitle',$event)">{{txt('hTitle')}}</h1>
-        <div class="hm-st"><span>🌱 24 {{T('hPlants')}}</span><span>💧 1.2k {{T('hLiter')}}</span><span>☀ 8h {{T('hSun')}}</span></div>
+        <div class="hm-st"><span>24 {{T('hPlants')}}</span><span>1.2k {{T('hLiter')}}</span><span>8h {{T('hSun')}}</span></div>
       </div>
-      <div class="hm-glass hm-mid"><span class="hm-adv">🌿 {{T('hLevel')}}</span></div>
+      <div class="hm-glass hm-mid"><span class="hm-adv">{{T('hLevel')}}</span></div>
       <div class="hm-glass hm-pt">
-        <div class="hm-pth"><b>{{T('hPract')}}</b><span>{{T('hWk')}} ▾</span></div>
+        <div class="hm-pth"><b>{{T('hPract')}}</b><span>{{T('hWk')}}</span></div>
         <div class="hm-ptb">
           <div class="hm-y"><span v-for="i in [4,3,2,1]">{{i}}</span></div>
           <div class="hm-ptc" v-for="(h,i) in PRACT" :key="i" :class="{on:pday===i}" @click="pday=i">
@@ -383,32 +388,35 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     <div class="hm-bot">
       <div class="hm-bk">
         <div class="hm-bkh">
-          <span class="hm-plus">+</span><h3>{{T('hBook')}}</h3>
+          <h3>{{T('hBook')}}</h3>
+          <div class="hm-clock"><b>{{clockTime}}</b><span>{{clockDate}}</span></div>
           <input v-model="bq" :placeholder="T('hSearch')">
-          <span class="muted">{{T('hMore')}} ▸</span>
+          <span class="muted">{{T('hMore')}}</span>
         </div>
-        <template v-for="g in bookGroups" :key="g.mo.en">
+        <div class="hm-list">
+         <template v-for="g in bookGroups" :key="g.key">
           <div class="hm-mo">{{g.mo[lang]}}</div>
-          <div class="hm-row" v-for="b in g.items" :key="b.id" :class="{inv:b.invite}">
-            <div class="hm-d" :class="{hot:b.hot}"><small>{{T('wd7')[b.dw]}}</small><b>{{b.d}}</b></div>
-            <div class="hm-tl"><div>🕒 {{b.time}}</div><div>📍 {{b.loc[lang]}}</div></div>
+          <div class="hm-row" v-for="b in g.items" :key="b.id" :class="{inv:b.invite,today:b.hot}">
+            <div class="hm-d" :class="{hot:b.hot}"><small>{{b.hot?T('hToday'):T('wd7')[b.dw]}}</small><b>{{b.d}}</b></div>
+            <div class="hm-tl"><div>{{b.time}}</div><div>{{b.loc[lang]}}</div></div>
             <div class="hm-tm" v-if="!b.invite">
-              <span class="hm-av" :style="{background:b.c}">{{b.ic}}</span><span class="hm-av n">+{{b.n}}</span>
-              <div><b>{{b.name[lang]}}</b><em class="hm-tag" :class="{u:!b.paid}">{{b.paid?T('paid'):T('unpaid')}}</em>
+              <span class="hm-av" :style="{background:b.c}">{{b.name[lang].charAt(0)}}</span><span class="hm-av n">+{{b.n}}</span>
+              <div><b>{{b.name[lang]}}</b><em class="hm-tag" :class="{u:b.st==='pending',o:b.st==='live'}">{{T('st_'+b.st)}}</em>
                 <div class="muted">{{b.cf}} {{T('hConf')}}</div></div>
             </div>
             <div class="hm-tm" v-else>
-              <span class="hm-av" :style="{background:b.c}">{{b.ic}}</span>
-              <div><b>{{b.from[lang]}}</b> <span class="muted">▸ {{b.name[lang]}}</span><div class="muted">💬 {{T('hInv')}}</div></div>
+              <span class="hm-av" :style="{background:b.c}">{{b.name[lang].charAt(0)}}</span>
+              <div><b>{{b.from[lang]}}</b> <span class="muted">- {{b.name[lang]}}</span><div class="muted">{{T('hInv')}}</div></div>
             </div>
-            <div class="hm-ac" v-if="!b.invite"><button>+</button><button>✎</button></div>
+            <div class="hm-ac" v-if="!b.invite"><button>{{T('hAdd')}}</button><button>{{T('hEdit')}}</button></div>
             <button v-else class="hm-acc" @click="accepted=!accepted">{{accepted?T('hAccepted'):T('hAccept')}}</button>
           </div>
-        </template>
+         </template>
+        </div>
       </div>
 
       <div class="hm-co">
-        <div class="hm-coh"><h3>{{T('hCourse')}} ▾</h3><span class="hm-ex">⤢</span></div>
+        <div class="hm-coh"><h3>{{T('hCourse')}}</h3></div>
         <div class="hm-cob">
           <div class="hm-map"><img v-if="imgs.map" :src="imgs.map" alt=""><span v-else>{{T('hNoMap')}}</span></div>
           <div class="hm-ss">
@@ -418,7 +426,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
           </div>
         </div>
         <div class="hm-pl">
-          <span class="hm-av">🍅</span>
+          <span class="hm-av">{{T('hPlant').charAt(0)}}</span>
           <div><b>{{T('hPlant')}}</b><span class="muted">{{T('hZone')}}</span></div>
           <div class="k"><b>70%</b>{{T('hSoil')}}</div><div class="k"><b>4</b>{{T('hStrokes')}}</div>
         </div>
@@ -495,7 +503,7 @@ vi:{tDash:"Tổng quan",tProj:"Dự án",tSet:"Cài đặt",hi1:"Chào buổi s�
  connOk:"Đã kết nối",connTry:"Đang kết nối...",connRe:"Đang kết nối lại...",connLost:"Mất kết nối",
  pName:"Tên dự án của bạn",pDesc:"Bấm vào đây để viết mô tả dự án: mục tiêu, cách hoạt động, nhóm thực hiện.",flow:"Luồng dữ liệu",hw:"Phần cứng",
  sName:"Tên hiển thị",sBase:"Topic gốc (trùng TOPIC_BASE trong code ESP32)",sGas:"Ngưỡng gas (hiển thị)",save:"Lưu cài đặt",
- dir:["Topic","Hướng","Nội dung"],sent:"Gửi lệnh",gasLog:"Gas",pumpLog:"Máy bơm",cardLog:"Quẹt thẻ",brokerOk:"Đã kết nối broker",
+ dir:["Topic","Hướng","Nội dung"],dirTo:"Web gửi tới ESP32",dirFrom:"ESP32 gửi tới Web",sent:"Gửi lệnh",gasLog:"Gas",pumpLog:"Máy bơm",cardLog:"Quẹt thẻ",brokerOk:"Đã kết nối broker",
  hwList:[["DHT22","Đo nhiệt độ, độ ẩm"],["Cảm biến gas","Báo động gas + còi"],["Relay","Điều khiển máy bơm"],["RFID MFRC522","Quẹt thẻ mở servo"],["Servo","Cửa"],["LCD + OLED","Hiển thị tại mô hình"]]},
 en:{tDash:"Overview",tProj:"Project",tSet:"Settings",hi1:"Good morning",hi2:"Good afternoon",hi3:"Good evening",friend:"there",
  sub:"Monitor and control your ESP32 model on one page.",pump:"Water pump",mode:"Mode",servo:"Servo",card:"Card",door:"Servo (door)",
@@ -509,15 +517,16 @@ en:{tDash:"Overview",tProj:"Project",tSet:"Settings",hi1:"Good morning",hi2:"Goo
  connOk:"Connected",connTry:"Connecting...",connRe:"Reconnecting...",connLost:"Disconnected",
  pName:"Your project name",pDesc:"Click here to describe your project: goals, how it works, team.",flow:"Data flow",hw:"Hardware",
  sName:"Display name",sBase:"Base topic (must match TOPIC_BASE in ESP32 code)",sGas:"Gas threshold (display)",save:"Save settings",
- dir:["Topic","Direction","Payload"],sent:"Sent",gasLog:"Gas",pumpLog:"Pump",cardLog:"Card scanned",brokerOk:"Connected to broker",
+ dir:["Topic","Direction","Payload"],dirTo:"Web sends to ESP32",dirFrom:"ESP32 sends to Web",sent:"Sent",gasLog:"Gas",pumpLog:"Pump",cardLog:"Card scanned",brokerOk:"Connected to broker",
  hwList:[["DHT22","Temperature & humidity"],["Gas sensor","Gas alarm + buzzer"],["Relay","Pump control"],["RFID MFRC522","Card swipe opens servo"],["Servo","Door"],["LCD + OLED","On-model display"]]}
 };
 
 Object.assign(L.vi,{tHome:"Trang chủ",tImg:"Cài đặt",hTitle:"Vườn thông minh",hLevel:"Vườn khỏe mạnh",hPract:"Lịch tưới nước",hWk:"Lần / ngày",
  hPlants:"cây",hLiter:"lít/tháng",hSun:"nắng",
- hBook:"Lịch chăm sóc",hSearch:"Nhập từ khóa tìm kiếm...",hMore:"Xem thêm",hConf:"cây đã hoàn tất",paid:"XONG",unpaid:"CHỜ",
+ hBook:"Lịch chăm sóc",hSearch:"Nhập từ khóa tìm kiếm...",hMore:"Xem thêm",hConf:"cây đã hoàn tất",
+ hToday:"Hôm nay",hAdd:"Thêm",hEdit:"Sửa",st_done:"XONG",st_live:"ĐANG DIỄN RA",st_pending:"CHỜ",
  hInv:"Đất đang khô, nên bón phân và tưới thêm hôm nay!",hAccept:"Chấp nhận",hAccepted:"Đã nhận",hCourse:"Khu vườn chính",hDist:"Tổng diện tích",hYards:"m²",
- hPutt:"Độ ẩm không khí",hPutts:"%",hFw:"Cây khỏe mạnh",hStrokes:"Tuần tuổi",hSoil:"Độ ẩm đất",hPlant:"Cà chua bi",hZone:"Khu A · Nhà kính",
+ hPutt:"Độ ẩm không khí",hPutts:"%",hFw:"Cây khỏe mạnh",hStrokes:"Tuần tuổi",hSoil:"Độ ẩm đất",hPlant:"Cà chua bi",hZone:"Khu A, Nhà kính",
  hNoMap:"Chưa có ảnh sơ đồ vườn. Vào tab Cài đặt để tải lên.",
  wd5:["T2","T3","T4","T5","T6"],wd7:["CN","T2","T3","T4","T5","T6","T7"],
  sImgT:"Cài đặt ảnh trang chủ",sImgD:"Ảnh được lưu ngay trong trình duyệt này (tự nén nhỏ lại).",sCover:"Ảnh bìa",sCoverD:"Ảnh nền rộng phía trên trang chủ. Nên dùng ảnh ngang (ví dụ toàn cảnh khu vườn), tỉ lệ khoảng 16:6.",
@@ -532,9 +541,10 @@ Object.assign(L.vi,{tHome:"Trang chủ",tImg:"Cài đặt",hTitle:"Vườn thôn
  e_net:"Không kết nối được máy chủ. Hãy chạy server (npm start) rồi mở http://localhost:3000"});
 Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"Healthy garden",hPract:"Watering schedule",hWk:"Times / day",
  hPlants:"plants",hLiter:"L/month",hSun:"sun",
- hBook:"Care schedule",hSearch:"Enter your search request...",hMore:"See more",hConf:"plants completed",paid:"DONE",unpaid:"PENDING",
+ hBook:"Care schedule",hSearch:"Enter your search request...",hMore:"See more",hConf:"plants completed",
+ hToday:"Today",hAdd:"Add",hEdit:"Edit",st_done:"DONE",st_live:"IN PROGRESS",st_pending:"PENDING",
  hInv:"Soil is getting dry, fertilize and water extra today!",hAccept:"Accept",hAccepted:"Accepted",hCourse:"Main garden",hDist:"Total area",hYards:"m²",
- hPutt:"Air humidity",hPutts:"%",hFw:"Healthy plants",hStrokes:"Weeks old",hSoil:"Soil moisture",hPlant:"Cherry tomato",hZone:"Zone A · Greenhouse",
+ hPutt:"Air humidity",hPutts:"%",hFw:"Healthy plants",hStrokes:"Weeks old",hSoil:"Soil moisture",hPlant:"Cherry tomato",hZone:"Zone A, Greenhouse",
  hNoMap:"No garden map yet. Upload one in Settings.",
  wd5:["Mon","Tue","Wed","Thu","Fri"],wd7:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
  sImgT:"Home page image settings",sImgD:"Images are stored in this browser (automatically compressed).",sCover:"Cover image",sCoverD:"Wide background at the top of Home. Use a landscape image (e.g. a garden panorama), about 16:6.",
@@ -549,12 +559,17 @@ Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"H
  e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3000"});
 
 const PRACT=[3,0,3,4,0];
-const BOOKINGS=[
- {id:1,mo:{vi:"THÁNG 12",en:"DECEMBER"},dw:3,d:"30",hot:true,time:"06:00 - 06:30",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},name:{vi:"Tưới rau cải",en:"Water leafy greens"},ic:"🥬",paid:true,n:5,cf:"6/8",c:"#5aa02c"},
- {id:2,mo:{vi:"THÁNG 12",en:"DECEMBER"},dw:4,d:"31",time:"17:00 - 17:30",loc:{vi:"Khu B, nhà kính",en:"Zone B, greenhouse"},name:{vi:"Phun sương lan",en:"Mist orchids"},ic:"🌸",paid:false,n:3,cf:"4/4",c:"#c76a9a"},
- {id:3,mo:{vi:"THÁNG 1",en:"JANUARY"},dw:5,d:"01",time:"07:00 - 08:00",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},invite:true,from:{vi:"Hệ thống",en:"System"},name:{vi:"Bón phân cà chua",en:"Fertilize tomatoes"},ic:"🍅",c:"#d9503a"},
- {id:4,mo:{vi:"THÁNG 1",en:"JANUARY"},dw:6,d:"02",time:"16:00 - 16:30",loc:{vi:"Khu C, sân thượng",en:"Zone C, rooftop"},name:{vi:"Cắt tỉa hoa hồng",en:"Prune roses"},ic:"🌹",paid:true,n:3,cf:"4/6",c:"#c0504d"}
+
+/* Lịch chăm sóc: off = số ngày tính từ HÔM NAY (0 = hôm nay), s/e = giờ bắt đầu/kết thúc */
+const MONTHS_EN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
+const SCHEDULE=[
+ {id:1,off:0,s:"06:00",e:"06:30",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},name:{vi:"Tưới rau cải",en:"Water leafy greens"},n:5,cf:"6/8",c:"#5aa02c"},
+ {id:2,off:0,s:"17:00",e:"17:30",loc:{vi:"Khu B, nhà kính",en:"Zone B, greenhouse"},name:{vi:"Phun sương lan",en:"Mist orchids"},n:3,cf:"4/4",c:"#c76a9a"},
+ {id:3,off:0,s:"20:00",e:"21:00",invite:true,loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},from:{vi:"Hệ thống",en:"System"},name:{vi:"Bón phân cà chua",en:"Fertilize tomatoes"},c:"#d9503a"},
+ {id:4,off:1,s:"16:00",e:"16:30",loc:{vi:"Khu C, sân thượng",en:"Zone C, rooftop"},name:{vi:"Cắt tỉa hoa hồng",en:"Prune roses"},n:3,cf:"4/6",c:"#c0504d"},
+ {id:5,off:2,s:"07:00",e:"07:30",loc:{vi:"Khu A, vườn rau",en:"Zone A, vegetable bed"},name:{vi:"Tưới rau cải",en:"Water leafy greens"},n:5,cf:"0/8",c:"#5aa02c"}
 ];
+const toMin=t=>{const p=t.split(":");return +p[0]*60+ +p[1]};
 
 /* ============ 3. ỨNG DỤNG VUE ============ */
 createApp({
@@ -648,6 +663,7 @@ createApp({
       online.value=false;connKey.value="needLogin";lastData.value=0;
       Object.assign(s,{temp:null,humi:null,gas:null,alarm:null,pump:null,mode:null,servo:null,led:null,ledAuto:true,card:null});
     }
+    /* đồng hồ realtime: cập nhật mỗi giây */
     setInterval(()=>now.value=Date.now(),1000);
     const banner=computed(()=>!user.value?"":(!online.value?T("bnNo"):(now.value-lastData.value>8000?T("bnDev"):"")));
 
@@ -697,13 +713,23 @@ createApp({
     const form=reactive({name:CFG.name,broker:CFG.broker,base:CFG.base,gasTh:CFG.gasTh});
     const saveSettings=()=>{store.set("name",form.name);store.set("broker",form.broker);store.set("base",String(form.base).replace(/\/+$/,""));store.set("gasTh",form.gasTh);location.reload()};
 
-    /* ---------- Trang chủ + upload ảnh ---------- */
+    /* ---------- Trang chủ: đồng hồ + lịch hôm nay (realtime) ---------- */
+    const clockTime=computed(()=>new Date(now.value).toLocaleTimeString("en-GB",{hour12:false}));
+    const clockDate=computed(()=>new Date(now.value).toLocaleDateString(lang.value==="vi"?"vi-VN":"en-US",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}));
+
     const imgs=reactive({cover:store.get("img_cover",""),map:store.get("img_map","")});
     const pday=ref(3), bq=ref(""), accepted=ref(false);
     const bookGroups=computed(()=>{
+      const t=new Date(now.value), cur=t.getHours()*60+t.getMinutes();
+      const items=SCHEDULE.map(b=>{
+        const dt=new Date(t.getFullYear(),t.getMonth(),t.getDate()+b.off);
+        const st=b.off>0?"pending":(cur>=toMin(b.e)?"done":(cur>=toMin(b.s)?"live":"pending"));
+        return {...b,dw:dt.getDay(),d:String(dt.getDate()).padStart(2,"0"),hot:b.off===0,time:b.s+" - "+b.e,st,
+          key:dt.getFullYear()+"-"+dt.getMonth(),mo:{vi:"THÁNG "+(dt.getMonth()+1),en:MONTHS_EN[dt.getMonth()]}};
+      });
       const q=bq.value.trim().toLowerCase(), out=[];
-      BOOKINGS.filter(b=>!q||(b.name[lang.value]+" "+(b.from?b.from[lang.value]:"")).toLowerCase().includes(q)).forEach(b=>{
-        let g=out.find(x=>x.mo.en===b.mo.en); if(!g){g={mo:b.mo,items:[]};out.push(g)} g.items.push(b)});
+      items.filter(b=>!q||(b.name[lang.value]+" "+(b.from?b.from[lang.value]:"")).toLowerCase().includes(q)).forEach(b=>{
+        let g=out.find(x=>x.key===b.key); if(!g){g={key:b.key,mo:b.mo,items:[]};out.push(g)} g.items.push(b)});
       return out;
     });
     const readImg=(file,max)=>new Promise((res,rej)=>{
@@ -731,7 +757,7 @@ createApp({
     }
 
     return {user,authOpen,authMode,authErr,authNote,authBusy,af,openAuth,setMode,go,submitAuth,logout,
-      imgs,upload,delImg,PRACT,pday,bq,accepted,bookGroups,
+      imgs,upload,delImg,PRACT,pday,bq,accepted,bookGroups,clockTime,clockDate,
       lang,tab,T,tv,fmt,toggleLang,s,logs,metric,type,online,connKey,banner,send,isOn,toastOn,toastMsg,
       m,series,pts,linePts,areaPts,last,isAlarm,gauges,donuts,greet,brokerShort,txt,saveText,form,saveSettings,
       CFG,METRICS,CONTROLS,TOPICS};
