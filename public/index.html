@@ -113,7 +113,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .hm-st{display:flex;gap:16px;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.35);flex-wrap:wrap}
 .hm-vid{position:relative;min-height:120px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .hm-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hm-snd{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:14px;display:grid;place-items:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hm-snd{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:14px;display:grid;place-items:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:2}
 .hm-adv{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(255,255,255,.72);color:var(--ink);backdrop-filter:blur(6px);padding:8px 16px;border-radius:99px;font-weight:600;white-space:nowrap}
 .hm-pt{--bh:clamp(48px,9vh,112px);padding:14px 18px;display:flex;flex-direction:column;gap:8px;min-height:0}
 .hm-pth{display:flex;justify-content:space-between;align-items:center;gap:8px}.hm-pth b{font-size:18px;font-weight:600}.hm-pth span{font-size:13px;opacity:.9;white-space:nowrap}
@@ -166,7 +166,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
   .hm-bot{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
 }
 
-/* ===== NHẮC TƯỚI CÂY (hiện ở dưới màn hình, trên mọi tab) ===== */
+/* ===== NHẮC TƯỚI CÂY ===== */
 .rm-wrap{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:25;display:grid;gap:8px;width:min(460px,92vw)}
 .rm{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;border-radius:20px;padding:12px 14px;box-shadow:0 12px 32px rgba(232,80,26,.4);animation:rmIn .35s ease,rmPulse 2s ease-in-out infinite}
 .rm-ic{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;flex:none}
@@ -175,7 +175,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 @keyframes rmIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes rmPulse{50%{box-shadow:0 12px 32px rgba(232,80,26,.4),0 0 0 8px rgba(232,80,26,.15)}}
 
-/* ===== TAB CÀI ĐẶT: vừa khít 1 màn hình, không cuộn trang ===== */
+/* ===== TAB CÀI ĐẶT ===== */
 .up-act{display:flex;gap:8px;flex-wrap:wrap}.up-act input{display:none}
 .btn.ghost{background:var(--soft)}
 
@@ -249,7 +249,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 <body>
 <div id="app" v-cloak :class="{offline: !online}">
 
- <!-- ===== NHẮC TƯỚI CÂY (hiện ở dưới màn hình, trên mọi tab) ===== -->
+ <!-- ===== NHẮC TƯỚI CÂY ===== -->
  <div class="rm-wrap" v-if="alerts.length">
   <div class="rm" v-for="a in alerts" :key="a.id">
     <div class="rm-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 2.5c3.5 4.4 6.5 7.8 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10.3 8.5 6.9 12 2.5z"/></svg></div>
@@ -388,7 +388,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     </div>
    </section>
 
-   <!-- ===== TAB: DỰ ÁN (vừa 1 màn hình) ===== -->
+   <!-- ===== TAB: DỰ ÁN ===== -->
    <section class="tab proj" v-else-if="tab==='project' && user">
     <div class="proj-h">
       <h2 class="pg" :contenteditable="!!user" @blur="saveText('pName',$event)">{{txt('pName')}}</h2>
@@ -415,7 +415,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     </div>
    </section>
 
-   <!-- ===== TAB: CÀI ĐẶT (lịch tưới + ảnh bìa + sơ đồ + video) - vừa 1 trang ===== -->
+   <!-- ===== TAB: CÀI ĐẶT ===== -->
    <section class="tab imgtab" v-else-if="tab==='img' && user">
     <div class="gh"><h2 class="pg">{{T('tImg')}}</h2><span class="sub">{{T('sSetD')}}</span></div>
     <div class="set-grid">
@@ -482,11 +482,11 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
           </div>
         </div>
         <div class="card">
-          <div class="media-prev"><video v-if="vid.url" :src="vid.url" :muted="true" autoplay loop playsinline></video><span v-else>{{T('noVid')}}</span></div>
+          <div class="media-prev"><video v-if="vid.url" :src="vid.url" muted autoplay loop playsinline preload="auto" @canplay="playIt" @error="vidErr"></video><span v-else>{{T('noVid')}}</span></div>
           <div class="media-inf">
             <div><h3>{{T('sVid')}}</h3><p class="muted">{{T('sVidD')}}</p></div>
             <div class="up-act">
-              <label class="btn" style="cursor:pointer">{{T('pickVid')}}<input type="file" accept="video/*" @change="uploadVideo"></label>
+              <label class="btn" style="cursor:pointer">{{T('pickVid')}}<input type="file" accept="video/*,.mp4,.m4v,.mov,.webm" @change="uploadVideo"></label>
               <button class="btn ghost" v-if="vid.url" @click="delVideo">{{T('remove')}}</button>
             </div>
           </div>
@@ -496,7 +496,7 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
     </div>
    </section>
 
-   <!-- ===== TAB TRANG CHỦ (ai cũng xem được) ===== -->
+   <!-- ===== TAB TRANG CHỦ ===== -->
    <section class="tab hm" v-else>
     <div class="hm-hero" :style="imgs.cover?{backgroundImage:'url('+imgs.cover+')'}:{}">
       <div class="hm-l">
@@ -504,16 +504,16 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
         <div class="hm-st"><span>24 {{T('hPlants')}}</span><span>1.2k {{T('hLiter')}}</span><span>8h {{T('hSun')}}</span></div>
       </div>
 
-      <!-- Khung video (tải ở tab Cài đặt) -->
+      <!-- Khung video -->
       <div class="hm-vid">
         <template v-if="vid.url">
-          <video :src="vid.url" :muted="vid.muted" autoplay loop playsinline></video>
+          <video :src="vid.url" :muted="vid.muted" autoplay loop playsinline preload="auto" @canplay="playIt" @error="vidErr"></video>
           <button class="hm-snd" @click="vid.muted=!vid.muted" :title="T('vidSnd')">{{vid.muted?'🔇':'🔊'}}</button>
         </template>
         <span class="hm-adv" v-else>{{T('hLevel')}}</span>
       </div>
 
-      <!-- Lịch tưới nước: lấy từ lịch đã cài -->
+      <!-- Lịch tưới nước -->
       <div class="hm-glass hm-pt">
         <div class="hm-pth"><b>{{T('hPract')}}</b><span>{{T('hWk')}}</span></div>
         <div class="hm-ptb">
@@ -614,6 +614,9 @@ const API = location.protocol.startsWith("http") ? "" : "http://localhost:3000";
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
 const MAXVID=200*1024*1024; /* video tối đa 200 MB */
+/* Đoán loại video theo đuôi file (trình duyệt đôi khi trả type rỗng) */
+const VTYPES={mp4:"video/mp4",m4v:"video/mp4",mov:"video/quicktime",webm:"video/webm"};
+const vtype=f=>VTYPES[(f.name.split(".").pop()||"").toLowerCase()]||f.type;
 
 const CFG={
   name:store.get("name",""),
@@ -681,8 +684,9 @@ Object.assign(L.vi,{tHome:"Trang chủ",tImg:"Cài đặt",hTitle:"Vườn thôn
  rmTitle:"Đến giờ tưới cây!",rmDone:"Đã tưới",rmOk:"Đã đánh dấu đã tưới",
  sCover:"Ảnh bìa",sCoverD:"Ảnh nền phía trên trang chủ. Nên dùng ảnh ngang, tỉ lệ khoảng 16:6.",
  sMap:"Ảnh sơ đồ vườn",sMapD:"Ảnh sơ đồ khu vườn ở thẻ bên phải trang chủ. Nên dùng ảnh dọc, tỉ lệ khoảng 3:4.",pick:"Chọn ảnh",remove:"Xóa",noImg:"Chưa có ảnh",
- sVid:"Video trang chủ",sVidD:"Hiện ở khung giữa phía trên trang chủ, tự phát và lặp lại. Dùng mp4/webm, tối đa 200 MB.",pickVid:"Chọn video",noVid:"Chưa có video",
+ sVid:"Video trang chủ",sVidD:"Hiện ở khung giữa phía trên trang chủ, tự phát và lặp lại. Dùng mp4/webm (H.264), tối đa 200 MB.",pickVid:"Chọn video",noVid:"Chưa có video",
  vidOk:"Đã lưu video",vidBig:"Video quá nặng (tối đa 200 MB)",vidBad:"Đây không phải file video",vidFail:"Không tải được video lên máy chủ (dùng mp4 hoặc webm)",vidSnd:"Bật / tắt tiếng",
+ vidCodec:"Trình duyệt không phát được video này. Hãy chuyển sang mp4 chuẩn H.264 (không dùng H.265/HEVC).",
  vidUp:"Đang tải video lên...",saveFail:"Không lưu được lên máy chủ",
  imgOk:"Đã lưu ảnh",imgBig:"Ảnh quá nặng, không lưu được",imgBad:"Không đọc được ảnh",
  tLogin:"Đăng nhập",tReg:"Đăng ký",logout:"Đăng xuất",needLogin:"Chưa đăng nhập",
@@ -710,8 +714,9 @@ Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"H
  rmTitle:"Time to water the plants!",rmDone:"Watered",rmOk:"Marked as watered",
  sCover:"Cover image",sCoverD:"Background at the top of Home. Use a landscape image, about 16:6.",
  sMap:"Garden map image",sMapD:"Garden map in the right card of Home. Use a portrait image, about 3:4.",pick:"Choose image",remove:"Remove",noImg:"No image yet",
- sVid:"Home video",sVidD:"Shown in the middle panel at the top of Home, autoplay and loop. Use mp4/webm, max 200 MB.",pickVid:"Choose video",noVid:"No video yet",
+ sVid:"Home video",sVidD:"Shown in the middle panel at the top of Home, autoplay and loop. Use mp4/webm (H.264), max 200 MB.",pickVid:"Choose video",noVid:"No video yet",
  vidOk:"Video saved",vidBig:"Video too large (max 200 MB)",vidBad:"This is not a video file",vidFail:"Could not upload the video (use mp4 or webm)",vidSnd:"Sound on / off",
+ vidCodec:"The browser can't play this video. Convert it to H.264 mp4 (not H.265/HEVC).",
  vidUp:"Uploading video...",saveFail:"Could not save to the server",
  imgOk:"Image saved",imgBig:"Image too large to save",imgBad:"Can't read this image",
  tLogin:"Log in",tReg:"Sign up",logout:"Log out",needLogin:"Not signed in",
@@ -722,7 +727,7 @@ Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"H
  e_cred:"Wrong username or password.",e_many:"Too many attempts, please wait 15 minutes.",e_match:"Passwords do not match.",
  e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3000"});
 
-/* Lịch chăm sóc: dữ liệu nhập ở tab Cài đặt (lưu trên server) */
+/* Lịch chăm sóc */
 const MONTHS_EN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const PAL=["#5aa02c","#c76a9a","#d9503a","#3f8fd2","#d19a1f","#8a5cc2"];
 const DAYORDER=[1,2,3,4,5,6,0];
@@ -877,7 +882,7 @@ createApp({
     const clockTime=computed(()=>new Date(now.value).toLocaleTimeString("en-GB",{hour12:false}));
     const clockDate=computed(()=>new Date(now.value).toLocaleDateString(lang.value==="vi"?"vi-VN":"en-US",{weekday:"long",day:"2-digit",month:"long",year:"numeric"}));
 
-    /* ---------- ẢNH + VIDEO + LỊCH: lưu trên SERVER, thiết bị nào cũng thấy ---------- */
+    /* ---------- ẢNH + VIDEO + LỊCH: lưu trên SERVER ---------- */
     const imgs=reactive({cover:"",map:""});
     const vid=reactive({url:"",muted:true});
     let siteV=-1;
@@ -926,29 +931,34 @@ createApp({
       try{imgs[kind]=await putFile(kind,blob,"image/webp");toast(T("imgOk"))}catch(x){toast(T("saveFail"))}
     }
     async function delImg(kind){if(await delFile(kind))imgs[kind]=""}
+
     async function uploadVideo(e){
       const f=e.target.files[0];e.target.value="";if(!f)return;
-      if(!f.type.startsWith("video/")){toast(T("vidBad"));return}
+      const ty=vtype(f);
+      if(!ty.startsWith("video/")){toast(T("vidBad"));return}
       if(f.size>MAXVID){toast(T("vidBig"));return}
       toast(T("vidUp"));
-      try{vid.url=await putFile("video",f,f.type);toast(T("vidOk"))}catch(x){toast(T("vidFail"))}
+      try{vid.url=await putFile("video",f,ty);toast(T("vidOk"))}catch(x){toast(T("vidFail"))}
     }
     async function delVideo(){if(await delFile("video"))vid.url=""}
+    /* Ép video tự phát; nếu trình duyệt chặn thì tắt tiếng rồi thử lại */
+    const playIt=e=>{const v=e.target;v.muted=vid.muted;
+      v.play().catch(()=>{vid.muted=true;v.muted=true;v.play().catch(()=>{})})};
+    /* Báo lỗi khi trình duyệt không giải mã được video (thường do H.265/HEVC) */
+    const vidErr=()=>{if(vid.url)toast(T("vidCodec"))};
 
     const pday=ref(Math.max(0,DAYORDER.indexOf(new Date().getDay()))), bq=ref("");
 
-    /* ---------- LỊCH TƯỚI: cài ở tab Cài đặt, trang chủ hiển thị + nhắc ---------- */
+    /* ---------- LỊCH TƯỚI ---------- */
     const schedules=ref([]);
     const ackRaw=loadJSON("sched_ack",{});
     const ackMap=reactive(ackRaw&&typeof ackRaw==="object"&&!Array.isArray(ackRaw)?ackRaw:{});
     const persistSched=()=>saveSite({schedules:schedules.value});
 
-    /* biểu đồ "Lịch tưới nước" ở trang chủ: số lần tưới mỗi thứ theo lịch */
     const weekBars=computed(()=>DAYORDER.map(d=>schedules.value.filter(b=>b.on!==false&&b.days.includes(d)).length));
     const pmax=computed(()=>Math.max(4,...weekBars.value));
     const pticks=computed(()=>{const n=Math.min(pmax.value,4);return Array.from({length:n},(_,i)=>Math.round(pmax.value*(n-i)/n))});
 
-    /* các lần tưới trong 7 ngày tới (tính lại mỗi giây theo đồng hồ) */
     const occs=computed(()=>{
       const t=new Date(now.value), cur=t.getHours()*60+t.getMinutes(), out=[];
       for(let off=0;off<7;off++){
@@ -972,7 +982,6 @@ createApp({
       return out;
     });
 
-    /* nhắc tưới: đang trong khung giờ và chưa bấm "Đã tưới" */
     const alerts=computed(()=>occs.value.filter(o=>o.hot&&o.st==="live"));
     const beeped=new Set(); let actx=null;
     function beep(){
@@ -1025,11 +1034,10 @@ createApp({
       api("/api/me").then(d=>{user.value=d.user;connectMqtt()})
         .catch(()=>{token.value="";store.set("token","")});
     }
-    /* tải dữ liệu trang web từ server cho MỌI người (kể cả chưa đăng nhập), 30 giây cập nhật 1 lần */
     loadSite();setInterval(loadSite,30000);
 
     return {user,authOpen,authMode,authErr,authNote,authBusy,af,openAuth,setMode,go,submitAuth,logout,
-      imgs,vid,upload,delImg,uploadVideo,delVideo,pday,bq,bookGroups,clockTime,clockDate,
+      imgs,vid,upload,delImg,uploadVideo,delVideo,playIt,vidErr,pday,bq,bookGroups,clockTime,clockDate,
       weekBars,pmax,pticks,
       schedules,alerts,ack,sf,DAYORDER,resetForm,toggleDay,saveSched,editSched,delSched,togSched,dayLabel,
       lang,tab,T,tv,fmt,toggleLang,s,logs,metric,type,online,connKey,banner,send,isOn,toastOn,toastMsg,
