@@ -607,8 +607,8 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 <script>
 const { createApp, ref, reactive, computed, watch } = Vue;
 
-/* Địa chỉ backend: nếu mở bằng http://localhost:3000 thì để trống; nếu mở file trực tiếp thì gọi localhost:3000 */
-const API = location.protocol.startsWith("http") ? "" : "http://localhost:3000";
+/* Địa chỉ backend: nếu mở bằng http://localhost:3001 thì để trống; nếu mở file trực tiếp thì gọi localhost:3001 */
+const API = location.protocol.startsWith("http") ? "" : "http://localhost:3001";
 
 /* ============ 1. CẤU HÌNH + LƯU TRỮ ============ */
 const store={get:(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -695,7 +695,7 @@ Object.assign(L.vi,{tHome:"Trang chủ",tImg:"Cài đặt",hTitle:"Vườn thôn
  aNote:"Hãy đăng nhập hoặc đăng ký để sử dụng tính năng này.",aWelcome:"Xin chào",aBye:"Đã đăng xuất",
  e_user_fmt:"Tên đăng nhập 3-20 ký tự, chỉ gồm chữ, số, _ và .",e_pass_short:"Mật khẩu phải từ 6 ký tự trở lên.",e_exists:"Tên đăng nhập này đã có người dùng.",
  e_cred:"Sai tên đăng nhập hoặc mật khẩu.",e_many:"Thử quá nhiều lần, vui lòng đợi 15 phút.",e_match:"Hai mật khẩu không khớp.",
- e_net:"Không kết nối được máy chủ. Hãy chạy server (npm start) rồi mở http://localhost:3000"});
+ e_net:"Không kết nối được máy chủ. Hãy chạy server (npm start) rồi mở http://localhost:3001"});
 Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"Healthy garden",hPract:"Watering schedule",hWk:"Times / day",
  hPlants:"plants",hLiter:"L/month",hSun:"sun",
  hBook:"Care schedule",hSearch:"Enter your search request...",hMore:"See more",
@@ -725,7 +725,7 @@ Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"H
  aNote:"Please log in or sign up to use this feature.",aWelcome:"Welcome",aBye:"Logged out",
  e_user_fmt:"Username must be 3-20 characters: letters, digits, _ and .",e_pass_short:"Password must be at least 6 characters.",e_exists:"This username is already taken.",
  e_cred:"Wrong username or password.",e_many:"Too many attempts, please wait 15 minutes.",e_match:"Passwords do not match.",
- e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3000"});
+ e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3001"});
 
 /* Lịch chăm sóc */
 const MONTHS_EN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
@@ -814,7 +814,7 @@ createApp({
     function connectMqtt(){
       if(client)return;
       connKey.value="connTry";
-      client=mqtt.connect(CFG.broker,{clientId:"web-"+Math.random().toString(16).slice(2,8),reconnectPeriod:3000});
+      client=mqtt.connect(CFG.broker,{clientId:"web-"+Math.random().toString(16).slice(2,8),reconnectPeriod:3001});
       client.on("connect",()=>{online.value=true;connKey.value="connOk";client.subscribe(CFG.base+"/#");addLog(T("brokerOk"))});
       client.on("reconnect",()=>{online.value=false;connKey.value="connRe"});
       client.on("close",()=>{online.value=false;if(client)connKey.value="connLost"});
