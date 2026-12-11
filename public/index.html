@@ -13,7 +13,44 @@
 body{font-family:"Google Sans","Google Sans Flex","Product Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13px;padding:12px}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:2px solid var(--dk);outline-offset:2px}
-.app{max-width:1500px;height:calc(100vh - 24px);height:calc(100dvh - 24px);min-height:520px;margin:0 auto;background:linear-gradient(135deg,#eaf8d2 0,#f7f8f5 28%);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.app {
+    max-width: 1500px;
+    height: calc(100vh - 24px);
+    height: calc(100dvh - 24px);
+    min-height: 520px;
+    margin: 0 auto;
+    border-radius: 26px;
+    padding: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    background: linear-gradient(
+        -45deg,
+        #ffffff,
+        #e8f5e9,
+        #a5d6a7,
+        #ffffff,
+        #c8e6c9
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 12s ease infinite;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,.08);
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .logo{font-weight:700;font-size:17px}
 .pills{display:flex;gap:6px;background:#fff;border-radius:99px;padding:4px}
@@ -151,8 +188,8 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .hm-co{background:rgba(255,255,255,.7);border-radius:24px;padding:14px;display:flex;flex-direction:column;min-height:0}
 .hm-coh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.hm-coh h3{font-size:18px;font-weight:500}
 .hm-cob{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;flex:1;min-height:0}
-.hm-map{height:100%;min-height:120px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8cbf5a 0,#4e8a2a 55%,#2f5f1a 100%);display:grid;place-items:center;text-align:center;color:#fff;font-size:12px;padding:12px}
-.hm-map img{width:100%;height:100%;object-fit:cover;display:block}
+.hm-map{position:relative;height:100%;min-height:120px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8cbf5a 0,#4e8a2a 55%,#2f5f1a 100%);display:grid;place-items:center;text-align:center;color:#fff;font-size:12px;padding:12px}
+.hm-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hm-ss{display:grid;align-content:space-around;gap:6px}
 .hm-ss div{border-bottom:1px solid #e3e6df;padding-bottom:6px;font-size:12px;color:var(--mute)}.hm-ss div:last-child{border:0}
 .hm-ss b{display:block;font-size:20px;font-weight:600;color:var(--ink);margin-top:2px}.hm-ss b small{font-size:12px;font-weight:500}
@@ -244,6 +281,29 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
 .mfoot button{color:var(--ink);font-weight:600;text-decoration:underline}
 
 @media(max-width:1000px){.hm-hero,.hm-bot{grid-template-columns:1fr}.hm-vid{min-height:200px}.hm-row{grid-template-columns:70px 1fr;row-gap:10px}.hm-tl{border:0}.hm-tm,.hm-ac,.hm-acc{grid-column:1/-1;padding-left:0}.hm-list{overflow:visible}}
+
+/* ===== TRỢ LÝ AI ===== */
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.chat-list{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:88%;padding:8px 12px;border-radius:14px;background:var(--soft);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;align-self:flex-start}
+.msg.me{background:var(--lime);align-self:flex-end}
+.msg.bad{background:#fdeaea;color:var(--red)}
+.msg small{display:block;margin-top:4px;font-weight:600}
+.chat-hint{color:var(--mute);font-size:12px;text-align:center;margin:auto;padding:0 8px;line-height:1.5}
+.chat-in{display:flex;gap:6px;align-items:center}
+.chat-in input{flex:1;min-width:0;border:1px solid #d9dcd5;border-radius:99px;padding:9px 12px;background:#fff}
+.chat-in button{width:36px;height:36px;border-radius:50%;background:var(--soft);flex:none;display:grid;place-items:center}
+.chat-in button.go{background:var(--lime)}
+.chat-in button.rec{background:var(--red);color:#fff;animation:recPulse 1.2s infinite}
+.chat-in button:disabled{opacity:.45;cursor:default}
+@keyframes recPulse{50%{box-shadow:0 0 0 6px rgba(211,58,58,.2)}}
+.fab{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:var(--dk);color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px rgba(0,0,0,.28);z-index:23}
+.pop{position:fixed;right:24px;bottom:94px;width:min(380px,calc(100vw - 32px));height:min(520px,calc(100dvh - 120px));background:#fff;border-radius:22px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px;z-index:24}
+.pop-h{display:flex;justify-content:space-between;align-items:center}.pop-h b{font-size:15px}
+.c3 .seg{background:#fff;border-radius:99px;padding:4px}.c3 .seg button{flex:1;padding:7px}
+.aic{flex:1;min-height:340px;display:flex;flex-direction:column;gap:8px}
+.ctl{overflow:auto;min-height:0}
+@media(max-width:1000px){.aic{flex:none;height:440px}}
 </style>
 </head>
 <body>
@@ -372,7 +432,16 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
      </div>
 
      <div class="c3">
-      <div class="card">
+      <div class="seg">
+        <button :class="{on:side==='ai'}" @click="side='ai'">{{T('aiTab')}}</button>
+        <button :class="{on:side==='btn'}" @click="side='btn'">{{T('btnTab')}}</button>
+      </div>
+      <div class="card aic" v-if="side==='ai'">
+        <div><h3>{{T('aiCtrlT')}}</h3><span class="muted">{{T('aiCtrlD')}}</span></div>
+        <chat-box :chat="chats.control" :rec="recMode==='control'" :locked="!!recMode&&recMode!=='control'" :t="T" hint="aiCtrlHint"
+          @send="sendText('control')" @mic="toggleMic('control')"></chat-box>
+      </div>
+      <div class="card ctl" v-else>
         <h3>{{T('ctrl')}}</h3><span class="muted">{{T('ctrlSub')}}</span>
         <template v-for="c in CONTROLS" :key="c.t">
           <div class="lab">{{T(c.title)}}</div>
@@ -599,15 +668,27 @@ code{font-family:"Google Sans Code",monospace;background:#f1f3ee;padding:2px 6px
   </form>
  </div>
 
+ <!-- ===== NÚT CHAT AI Ở TRANG CHỦ ===== -->
+ <template v-if="tab==='home'">
+  <div class="pop" v-if="homeChat && user">
+    <div class="pop-h"><b>{{T('aiHomeT')}}</b><button class="b1" @click="homeChat=false">✕</button></div>
+    <chat-box :chat="chats.chat" :rec="recMode==='chat'" :locked="!!recMode&&recMode!=='chat'" :t="T" hint="aiHomeHint"
+      @send="sendText('chat')" @mic="toggleMic('chat')"></chat-box>
+  </div>
+  <button class="fab" @click="toggleHomeChat" :title="T('aiHomeT')" :aria-label="T('aiHomeT')">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+  </button>
+ </template>
+
  <div class="toast" :class="{show:toastOn}" :style="alerts.length?{bottom:(24+alerts.length*84)+'px'}:{}">{{toastMsg}}</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.3.4/dist/mqtt.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
 <script>
-const { createApp, ref, reactive, computed, watch } = Vue;
+const { createApp, ref, reactive, computed, watch, nextTick, onMounted } = Vue;
 
-/* Địa chỉ backend: nếu mở bằng http://localhost:3001 thì để trống; nếu mở file trực tiếp thì gọi localhost:3001 */
+/* Địa chỉ backend: nếu mở bằng http://localhost:3000 thì để trống; nếu mở file trực tiếp thì gọi localhost:3000 */
 const API = location.protocol.startsWith("http") ? "" : "http://localhost:3001";
 
 /* ============ 1. CẤU HÌNH + LƯU TRỮ ============ */
@@ -620,7 +701,7 @@ const vtype=f=>VTYPES[(f.name.split(".").pop()||"").toLowerCase()]||f.type;
 
 const CFG={
   name:store.get("name",""),
-  broker:store.get("broker",location.protocol==="https:"?"wss://broker.hivemq.com:8884/mqtt":"wss://broker.hivemq.com:8884/mqtt"),
+  broker:store.get("broker2","wss://broker.emqx.io:8084/mqtt"),
   base:store.get("base","lhtoan/esp32"),
   gasTh:+store.get("gasTh",2000), histLen:12
 };
@@ -644,7 +725,7 @@ vi:{tDash:"Tổng quan",tProj:"Dự án",tSet:"Cài đặt",hi1:"Chào buổi s�
  ty_bar:"Cột",ty_line:"Đường",ty_area:"Vùng",gauges:"Đồng hồ đo",ratio:"Thống kê",rAlarm:"Gas an toàn / báo động",rPump:"Bơm bật / tắt",safe:"An toàn",
  bnNo:"Chưa kết nối được broker MQTT nên lệnh không gửi đi được. Hãy mở file bằng trình duyệt (không phải khung xem trước) và kiểm tra mạng.",
  bnDev:"Đã kết nối broker nhưng ESP32 chưa gửi dữ liệu. Hãy bấm Start trong Wokwi và kiểm tra topic gốc có trùng nhau không.",toastOk:"Đã gửi lệnh",toastNo:"Chưa gửi được: chưa kết nối",
- ON:"BẬT",OFF:"TẮT",AUTO:"Tự động",MANUAL:"Thủ công",OPEN:"Mở",CLOSE:"Đóng",RED:"Đỏ",YELLOW:"Vàng",BLUE:"Xanh",ALARM:"BÁO ĐỘNG",OK:"An toàn",none:"Chưa quẹt",
+ ON:"BẬT",OFF:"TẮT",AUTO:"Tự động",MANUAL:"Thủ công",OPEN:"Mở",CLOSE:"Đóng",RED:"Đỏ",YELLOW:"Vàng",BLUE:"Xanh",ALARM:"BÁO ĐỘNG",OK:"An toàn",none:"chưa quẹt",
  connOk:"Đã kết nối",connTry:"Đang kết nối...",connRe:"Đang kết nối lại...",connLost:"Mất kết nối",
  pName:"Tên dự án của bạn",pDesc:"Bấm vào đây để viết mô tả dự án: mục tiêu, cách hoạt động, nhóm thực hiện.",flow:"Luồng dữ liệu",hw:"Phần cứng",
  sName:"Tên hiển thị",sBase:"Topic gốc (trùng TOPIC_BASE trong code ESP32)",sGas:"Ngưỡng gas (hiển thị)",save:"Lưu cài đặt",
@@ -727,6 +808,86 @@ Object.assign(L.en,{tHome:"Home",tImg:"Settings",hTitle:"Smart Garden",hLevel:"H
  e_cred:"Wrong username or password.",e_many:"Too many attempts, please wait 15 minutes.",e_match:"Passwords do not match.",
  e_net:"Can't reach the server. Run it (npm start) and open http://localhost:3001"});
 
+/* Chữ cho trợ lý AI */
+Object.assign(L.vi,{aiTab:"Trợ lý AI",btnTab:"Nút bấm",aiHomeT:"Hỏi AI",aiHomeHint:"Hỏi mình bất cứ điều gì, bằng chữ hoặc bấm micro để nói.",
+ aiCtrlT:"Điều khiển bằng AI",aiCtrlD:"Gõ hoặc nói yêu cầu của bạn",aiCtrlHint:"Ví dụ: \"bật máy bơm\", \"mở cửa và bật đèn xanh\", \"nhiệt độ bao nhiêu?\"",
+ aiPh:"Nhập tin nhắn...",aiMic:"Bấm rồi nói",aiQuick:"Gửi lệnh ngay.",aiAgain:"Bấm micro lần nữa để nói",aiSend:"Gửi",aiVoice:"🎤 Đang nghe lại...",aiThink:"Đang trả lời...",aiRec:"Đang ghi âm...",
+ aiSent:"Đã gửi lệnh",aiNotSent:"Chưa gửi được (chưa kết nối MQTT)",aiNoMic:"Không dùng được micro. Hãy cho phép quyền micro và mở bằng Chrome/Edge.",aiShort:"Đoạn ghi âm quá ngắn",
+ e_auth:"Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.",e_ai_nokey:"Server chưa có GEMINI_API_KEY (kiểm tra file .env rồi khởi động lại).",
+ e_ai_key:"Gemini từ chối yêu cầu. Kiểm tra API key, xem chi tiết ở terminal chạy server.",e_ai_quota:"Hết hạn mức Gemini, thử lại sau.",
+ e_ai_many:"Bạn hỏi nhanh quá, đợi 1 phút nhé.",e_ai_fail:"AI chưa trả lời được, thử lại nhé."});
+Object.assign(L.en,{aiTab:"AI assistant",btnTab:"Buttons",aiHomeT:"Ask AI",aiHomeHint:"Ask me anything, type or tap the mic to talk.",
+ aiCtrlT:"AI control",aiCtrlD:"Type or say what you want",aiCtrlHint:"Try: \"turn on the pump\", \"open the door and set the LED blue\", \"what is the temperature?\"",
+ aiPh:"Type a message...",aiMic:"Tap and speak",aiQuick:"Sending now.",aiAgain:"Tap the mic again",aiSend:"Send",aiVoice:"🎤 Listening back...",aiThink:"Thinking...",aiRec:"Recording...",
+ aiSent:"Command sent",aiNotSent:"Not sent (MQTT not connected)",aiNoMic:"Microphone unavailable. Allow mic access and use Chrome/Edge.",aiShort:"Recording too short",
+ e_auth:"Your session expired, please log in again.",e_ai_nokey:"Server has no GEMINI_API_KEY (check .env and restart).",
+ e_ai_key:"Gemini rejected the request. Check the API key and the server terminal.",e_ai_quota:"Gemini quota reached, try later.",
+ e_ai_many:"Too fast, wait a minute.",e_ai_fail:"The AI could not answer, try again."});
+
+/* Đổi bản ghi âm sang WAV 16 kHz mono (base64) */
+async function toWav(blob){
+  const C=window.AudioContext||window.webkitAudioContext, ac=new C();
+  const buf=await ac.decodeAudioData(await blob.arrayBuffer()); ac.close();
+  const rate=16000, off=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*rate)),rate), src=off.createBufferSource();
+  src.buffer=buf;src.connect(off.destination);src.start();
+  const pcm=(await off.startRendering()).getChannelData(0), v=new DataView(new ArrayBuffer(44+pcm.length*2));
+  const str=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  str(0,"RIFF");v.setUint32(4,36+pcm.length*2,true);str(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);str(36,"data");v.setUint32(40,pcm.length*2,true);
+  pcm.forEach((x,i)=>v.setInt16(44+i*2,Math.max(-1,Math.min(1,x))*32767,true));
+  const url=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(new Blob([v],{type:"audio/wav"}))});
+  return {data:url.split(",")[1],seconds:buf.duration};
+}
+
+/* Lệnh quen thuộc: nhận ra ngay trên trình duyệt, không cần hỏi AI.
+   Cả câu phải khớp đúng mẫu, còn lại (câu hỏi, phủ định, câu phức tạp) mới gửi cho AI. */
+const QUICK=[
+  [/^((bật|mở) (máy )?bơm|turn on (the )?pump|pump on)$/,"pump:ON"],
+  [/^((tắt|ngắt|dừng) (máy )?bơm|turn off (the )?pump|pump off)$/,"pump:OFF"],
+  [/^((máy )?bơm (chế độ )?tự động|pump auto)$/,"pump:AUTO"],
+  [/^(mở cửa|open (the )?door)$/,"servo:OPEN"],
+  [/^(đóng cửa|close (the )?door)$/,"servo:CLOSE"],
+  [/^((bật |mở |chuyển )?(đèn|led)( màu)? đỏ|red (led|light))$/,"led:RED"],
+  [/^((bật |mở |chuyển )?(đèn|led)( màu)? vàng|yellow (led|light))$/,"led:YELLOW"],
+  [/^((bật |mở |chuyển )?(đèn|led)( màu)? xanh( dương)?|blue (led|light))$/,"led:BLUE"],
+  [/^((đèn|led) tự đổi( màu)?|(led|light) auto)$/,"led:AUTO"]
+];
+function quickCommands(text){
+  if(text.includes("?"))return null;
+  const parts=text.normalize("NFC").toLowerCase().replace(/[.!]+$/,"").split(/\s*(?:,| và | rồi | and )\s*/);
+  const found=parts.map(p=>{
+    const s=p.trim().replace(/^(hãy|làm ơn|giúp (mình|tôi)|please) /,"").replace(/( (đi|nha|nhé|giùm|giúp|please))+$/,"");
+    return QUICK.find(q=>q[0].test(s))?.[1];
+  });
+  return found.every(Boolean)?found:null;
+}
+
+/* Khung chat dùng chung cho Trang chủ và Tổng quan */
+const ChatBox={
+  props:["chat","rec","locked","t","hint"], emits:["send","mic"],
+  setup(props){
+    const list=ref(null);
+    const down=()=>nextTick(()=>{if(list.value)list.value.scrollTop=list.value.scrollHeight});
+    watch(()=>JSON.stringify(props.chat.msgs)+props.chat.busy,down);
+    onMounted(down);
+    return {list};
+  },
+  template:`<div class="chat">
+    <div class="chat-list" ref="list" aria-live="polite">
+      <div class="chat-hint" v-if="!chat.msgs.length">{{t(hint)}}</div>
+      <div v-for="x in chat.msgs" class="msg" :class="{me:x.role==='user',bad:x.bad}">{{x.text}}<small v-for="l in x.lines">{{l}}</small></div>
+      <div class="msg" v-if="chat.busy&&!chat.streaming">{{t('aiThink')}}</div>
+    </div>
+    <form class="chat-in" @submit.prevent="$emit('send')">
+      <input v-model="chat.input" :placeholder="rec?t('aiRec'):t('aiPh')" :disabled="rec" maxlength="2000">
+      <button type="button" :class="{rec}" :disabled="locked||(chat.busy&&!rec)" :title="t('aiMic')" :aria-label="t('aiMic')" @click="$emit('mic')">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm6-3a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V23h2v-3.1A8 8 0 0 0 20 12z"/></svg>
+      </button>
+      <button type="submit" class="go" :disabled="chat.busy||rec||!chat.input.trim()" :title="t('aiSend')" :aria-label="t('aiSend')">➤</button>
+    </form>
+  </div>`
+};
+
 /* Lịch chăm sóc */
 const MONTHS_EN=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const PAL=["#5aa02c","#c76a9a","#d9503a","#3f8fd2","#d19a1f","#8a5cc2"];
@@ -758,7 +919,7 @@ createApp({
         headers:{"Content-Type":"application/json",...(token.value?{Authorization:"Bearer "+token.value}:{})},
         body:opt.body?JSON.stringify(opt.body):undefined});
       const d=await r.json().catch(()=>({}));
-      if(!r.ok)throw Object.assign(new Error(d.error||"err"),{code:d.error,status:r.status});
+      if(!r.ok)throw Object.assign(new Error(d.error||"err"),{code:d.error,detail:d.detail,status:r.status});
       return d;
     }
     function openAuth(mode,note){authMode.value=mode;authErr.value="";authNote.value=note||"";af.password="";af.confirm="";authOpen.value=true}
@@ -834,12 +995,13 @@ createApp({
 
     /* ---------- gửi lệnh ---------- */
     function send(t,m){
-      if(!user.value||!client||!online.value){toast(T("toastNo"));return}
+      if(!user.value||!client||!online.value){toast(T("toastNo"));return false}
       client.publish(CFG.base+"/"+t,m,{qos:0},err=>toast(err?T("toastNo"):T("toastOk")+": "+t.replace("cmd/","")+" "+m));
       addLog(T("sent")+": "+t+" = "+m);
       if(t==="cmd/pump"){s.mode=m==="AUTO"?"AUTO":"MANUAL";if(m!=="AUTO")s.pump=m}
       else if(t==="cmd/servo"&&m!=="TOGGLE")s.servo=m;
       else if(t==="cmd/led"){s.ledAuto=m==="AUTO";if(m!=="AUTO")s.led=m}
+      return true;
     }
     function isOn(t,m){
       if(t==="cmd/pump")return m==="AUTO"?s.mode==="AUTO":(s.mode==="MANUAL"&&s.pump===m);
@@ -876,7 +1038,7 @@ createApp({
     const txt=k=>texts[lang.value+k]??T(k);
     const saveText=(k,e)=>{if(!user.value)return;texts[lang.value+k]=e.target.textContent;saveSite({texts:{...texts}})};
     const form=reactive({name:CFG.name,broker:CFG.broker,base:CFG.base,gasTh:CFG.gasTh});
-    const saveSettings=()=>{store.set("name",form.name);store.set("broker",form.broker);store.set("base",String(form.base).replace(/\/+$/,""));store.set("gasTh",form.gasTh);location.reload()};
+    const saveSettings=()=>{store.set("name",form.name);store.set("broker2",form.broker);store.set("base",String(form.base).replace(/\/+$/,""));store.set("gasTh",form.gasTh);location.reload()};
 
     /* ---------- Trang chủ: đồng hồ ---------- */
     const clockTime=computed(()=>new Date(now.value).toLocaleTimeString("en-GB",{hour12:false}));
@@ -1029,6 +1191,131 @@ createApp({
     function togSched(b){b.on=b.on===false;persistSched()}
     const dayLabel=b=>b.days.length===7?T("everyday"):DAYORDER.filter(d=>b.days.includes(d)).map(d=>T("wd7")[d]).join(" ");
 
+    /* ---------- TRỢ LÝ AI ---------- */
+    const side=ref("ai"), homeChat=ref(false), recMode=ref("");
+    const newChat=()=>({msgs:[],input:"",busy:false,streaming:false});
+    const chats=reactive({chat:newChat(),control:newChat()});
+    const AI_LABEL={pump:"pump",servo:"door",led:"LED"};
+    let session=0;
+    const toggleHomeChat=()=>{if(!user.value){openAuth("login",T("aNote"));return}homeChat.value=!homeChat.value};
+
+    const runCommands=cmds=>cmds.map(cmd=>{
+      const [dev,val]=cmd.split(":"), ok=send("cmd/"+dev,val);
+      return (ok?"✓ "+T("aiSent"):"✗ "+T("aiNotSent"))+": "+T(AI_LABEL[dev])+" → "+T(val);
+    });
+    /* Đọc câu trả lời đến đâu hiện đến đó */
+    async function streamChat(c,messages,my){
+      const r=await fetch(API+"/api/ai",{method:"POST",
+        headers:{"Content-Type":"application/json",Authorization:"Bearer "+token.value},
+        body:JSON.stringify({mode:"chat",stream:true,lang:lang.value,messages})});
+      if(!r.ok){const d=await r.json().catch(()=>({}));throw {code:d.error,detail:d.detail}}
+      const reader=r.body.getReader(), decoder=new TextDecoder();
+      let msg=null;
+      for(;;){
+        const {value,done}=await reader.read();
+        if(my!==session){reader.cancel();return}
+        if(done)break;
+        const part=decoder.decode(value,{stream:true});
+        if(!part)continue;
+        if(!msg){c.msgs.push({role:"model",text:"",lines:[]});msg=c.msgs.at(-1);c.streaming=true}
+        msg.text+=part;
+      }
+      if(!msg)throw {code:"ai_fail"};
+    }
+
+    async function askAI(mode,text,audio){
+      const c=chats[mode], my=session;
+      if(c.busy||!user.value)return;
+      const history=c.msgs.filter(x=>!x.skip).slice(-10).map(x=>({role:x.role,text:x.text}));
+      c.msgs.push({role:"user",text:text||T("aiVoice"),lines:[]});
+      const mine=c.msgs.at(-1);
+      c.busy=true;
+      try{
+        if(mode==="chat"&&text){await streamChat(c,[...history,{role:"user",text}],my);return}
+        const d=await api("/api/ai",{method:"POST",body:{mode,lang:lang.value,audio,
+          messages:text?[...history,{role:"user",text}]:history,
+          state:mode==="control"?{...s,mqttConnected:online.value}:undefined}});
+        if(my!==session)return;   /* đã đăng xuất thì bỏ, không gửi lệnh */
+        if(audio)mine.text=d.transcript||"🎤";
+        c.msgs.push({role:"model",text:d.reply,lines:runCommands(d.commands)});
+      }catch(e){
+        if(my!==session)return;
+        mine.skip=true;
+        c.msgs.push({role:"model",text:T(e.code?"e_"+e.code:"e_net"),bad:true,skip:true,lines:e.detail?[e.detail]:[]});
+      }finally{if(my===session){c.busy=false;c.streaming=false}}
+    }
+    function sendText(mode){
+      const c=chats[mode], text=c.input.trim();
+      if(!text||c.busy)return;
+      c.input="";
+      const quick=mode==="control"&&user.value?quickCommands(text):null;
+      if(quick){
+        c.msgs.push({role:"user",text,lines:[]},{role:"model",text:T("aiQuick"),lines:runCommands(quick)});
+        return;
+      }
+      askAI(mode,text);
+    }
+
+    /* Giọng nói: ưu tiên trình duyệt tự đổi thành chữ (nhanh); không được thì ghi âm gửi cho AI */
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    let stopRec=null, srBroken=false;
+    function listen(mode){
+      const my=session, c=chats[mode], r=new SR();
+      let heard="";
+      r.lang=lang.value==="vi"?"vi-VN":"en-US";r.interimResults=true;
+      r.onresult=e=>{heard=[...e.results].map(x=>x[0].transcript).join("").trim();c.input=heard};
+      r.onerror=e=>{
+        if(["network","service-not-allowed","language-not-supported"].includes(e.error)){srBroken=true;toast(T("aiAgain"))}
+        else if(e.error==="not-allowed")toast(T("aiNoMic"));
+        else if(e.error==="no-speech")toast(T("aiShort"));
+      };
+      r.onend=()=>{
+        stopRec=null;recMode.value="";
+        if(my===session&&heard&&!srBroken)sendText(mode);
+      };
+      recMode.value=mode;stopRec=()=>r.stop();r.start();
+    }
+    async function record(mode){
+      const my=session;
+      recMode.value=mode;
+      let stream=null;
+      try{
+        stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        if(my!==session){stream.getTracks().forEach(t=>t.stop());return}
+        const parts=[], r=new MediaRecorder(stream);
+        let timer=null;
+        r.ondataavailable=e=>parts.push(e.data);
+        r.onstop=async()=>{
+          clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());
+          stopRec=null;recMode.value="";
+          if(my!==session)return;
+          try{
+            const w=await toWav(new Blob(parts,{type:r.mimeType}));
+            if(w.seconds<0.5){toast(T("aiShort"));return}
+            askAI(mode,"",w.data);
+          }catch(e){toast(T("aiShort"))}
+        };
+        stopRec=()=>{if(r.state==="recording")r.stop()};
+        r.start();
+        timer=setTimeout(stopRec,20000);
+      }catch(e){
+        if(stream)stream.getTracks().forEach(t=>t.stop());
+        recMode.value="";toast(T("aiNoMic"));
+      }
+    }
+    function toggleMic(mode){
+      if(recMode.value){if(stopRec)stopRec();return}
+      if(SR&&!srBroken)listen(mode);else record(mode);
+    }
+    /* Rời khung chat hoặc đăng xuất thì dừng ghi âm */
+    watch([tab,side,homeChat],()=>{if(stopRec)stopRec()});
+    watch(user,u=>{
+      if(u)return;
+      session++;homeChat.value=false;recMode.value="";
+      if(stopRec)stopRec();
+      Object.assign(chats,{chat:newChat(),control:newChat()});
+    });
+
     /* ---------- khởi động ---------- */
     if(token.value){
       api("/api/me").then(d=>{user.value=d.user;connectMqtt()})
@@ -1042,9 +1329,10 @@ createApp({
       schedules,alerts,ack,sf,DAYORDER,resetForm,toggleDay,saveSched,editSched,delSched,togSched,dayLabel,
       lang,tab,T,tv,fmt,toggleLang,s,logs,metric,type,online,connKey,banner,send,isOn,toastOn,toastMsg,
       m,series,pts,linePts,areaPts,last,isAlarm,gauges,donuts,greet,brokerShort,txt,saveText,form,saveSettings,
-      CFG,METRICS,CONTROLS,TOPICS};
+      CFG,METRICS,CONTROLS,TOPICS,
+      side,homeChat,recMode,chats,toggleHomeChat,sendText,toggleMic};
   }
-}).mount("#app");
+}).component("chat-box",ChatBox).mount("#app");
 </script>
 </body>
 </html>
