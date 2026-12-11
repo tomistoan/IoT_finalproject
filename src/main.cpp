@@ -15,7 +15,7 @@
 // ====== WIFI + MQTT ======
 const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASS = "";
-const char* MQTT_HOST = "broker.hivemq.com";   // muốn thử broker khác: "broker.emqx.io" (nhớ đổi cả trang web)
+const char* MQTT_HOST = "broker.emqx.io";      // phải cùng broker với trang web
 const uint16_t MQTT_PORT = 1883;
 
 #define TOPIC_BASE       "lhtoan/esp32"
@@ -319,7 +319,7 @@ void onMessage(char* topic, byte* payload, unsigned int len) {
 
 void connectMqtt() {
   if (WiFi.status() != WL_CONNECTED || mqtt.connected()) return;
-  if (millis() - lastMqttTry < 1000) return;
+  if (millis() - lastMqttTry < 5000) return;   // lỗi thì 5 giây sau mới thử lại
   lastMqttTry = millis();
 
   String clientId = "esp32-lhtoan-" + String((uint32_t)esp_random(), HEX);
